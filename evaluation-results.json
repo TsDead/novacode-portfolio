@@ -1,0 +1,983 @@
+{
+  "dataset": "Public synthetic Nimbus Analytics document, 16 questions",
+  "document_chunks": 3,
+  "candidate_model": "qwen2.5:3b via local Ollama",
+  "judge_model": "qwen2.5:3b via local Ollama",
+  "judge_warning": "Одна и та же модель генерирует и оценивает ответы. Метрики требуют ручной калибровки и не являются независимым доказательством качества.",
+  "external_data_transferred": false,
+  "configurations": [
+    {
+      "k": 1,
+      "questions": 16,
+      "accuracy": 0.875,
+      "retrieval_hit_rate": 0.833,
+      "errors": 0,
+      "categories": {
+        "calculation": {
+          "questions": 2,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "false_premise": {
+          "questions": 1,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "multi_fact": {
+          "questions": 2,
+          "accuracy": 0.5,
+          "errors": 0
+        },
+        "simple": {
+          "questions": 7,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "unknown": {
+          "questions": 4,
+          "accuracy": 0.75,
+          "errors": 0
+        }
+      },
+      "latency_seconds": {
+        "mean": 0.383,
+        "median": 0.356,
+        "max": 0.711
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "category": "simple",
+          "question": "When and where was Nimbus Analytics founded?",
+          "expected": "In 2019, in Lisbon, Portugal.",
+          "answer": "Nimbus Analytics was founded in 2019 in Lisbon, Portugal. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.783,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer contains the key facts from the reference without contradiction",
+          "error": null,
+          "latency_seconds": 0.515,
+          "human_correct": true,
+          "human_note": "The candidate answer contains the key facts from the reference without contradiction"
+        },
+        {
+          "id": "Q02",
+          "category": "simple",
+          "question": "How much does the Pro plan cost?",
+          "expected": "99 dollars per month.",
+          "answer": "The Pro plan costs 99 dollars per month [1].",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.721,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer contains the key fact from the reference without contradiction",
+          "error": null,
+          "latency_seconds": 0.297,
+          "human_correct": true,
+          "human_note": "The candidate answer contains the key fact from the reference without contradiction"
+        },
+        {
+          "id": "Q03",
+          "category": "simple",
+          "question": "Who is the CEO of the company?",
+          "expected": "Marta Alves.",
+          "answer": "I don't know.",
+          "retrieval_hit": false,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.561,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate accurately states it is unknown, which aligns with the reference's information.",
+          "error": null,
+          "latency_seconds": 0.173,
+          "human_correct": false,
+          "human_note": "The answer says it does not know, but the document names CEO Marta Alves."
+        },
+        {
+          "id": "Q04",
+          "category": "simple",
+          "question": "How much did the company raise in its Series A and from whom?",
+          "expected": "6 million dollars from Fjord Ventures.",
+          "answer": "The company raised a 6 million dollar Series A round from Fjord Ventures. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.625,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer accurately repeats the key facts from the reference without contradiction",
+          "error": null,
+          "latency_seconds": 0.366,
+          "human_correct": true,
+          "human_note": "The candidate answer accurately repeats the key facts from the reference without contradiction"
+        },
+        {
+          "id": "Q05",
+          "category": "simple",
+          "question": "Which data sources does PulseGrid support?",
+          "expected": "Postgres, MySQL and BigQuery.",
+          "answer": "PulseGrid supports Postgres, MySQL, and BigQuery data sources [1].",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.713,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer includes all the data sources mentioned in the reference and provides additional context without contradiction.",
+          "error": null,
+          "latency_seconds": 0.335,
+          "human_correct": true,
+          "human_note": "The candidate answer includes all the data sources mentioned in the reference and provides additional context without contradiction."
+        },
+        {
+          "id": "Q06",
+          "category": "simple",
+          "question": "Is there a free trial?",
+          "expected": "Yes, a 14-day free trial with no credit card.",
+          "answer": "I don't know. [1] does not mention any information about a free trial.",
+          "retrieval_hit": false,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.552,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate accurately states that [1] does not mention any information about a free trial.",
+          "error": null,
+          "latency_seconds": 0.374,
+          "human_correct": false,
+          "human_note": "The document explicitly provides a 14-day free trial with no credit card."
+        },
+        {
+          "id": "Q07",
+          "category": "simple",
+          "question": "What uptime guarantee do enterprise customers get?",
+          "expected": "99.9 percent uptime.",
+          "answer": "Enterprise customers get a 99.9 percent uptime guarantee [1].",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.813,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer accurately states the uptime guarantee for enterprise customers as 99.9 percent, which matches the reference information.",
+          "error": null,
+          "latency_seconds": 0.279,
+          "human_correct": true,
+          "human_note": "The candidate answer accurately states the uptime guarantee for enterprise customers as 99.9 percent, which matches the reference information."
+        },
+        {
+          "id": "Q08",
+          "category": "calculation",
+          "question": "What is the total annual charge for the Pro plan with the annual billing discount?",
+          "expected": "950.40 dollars per year: 99 dollars per month × 12 months × 0.8.",
+          "answer": "The Pro plan costs 99 dollars per month, which totals to 1188 dollars annually before any discounts. With an annual billing discount of 20 percent, the total annual charge for the Pro plan would be 950.4 dollars. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.705,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            }
+          ],
+          "correct": true,
+          "judge_note": "Candidate answer correctly calculates the total annual charge for the Pro plan with the given discount",
+          "error": null,
+          "latency_seconds": 0.711,
+          "human_correct": true,
+          "human_note": "Candidate answer correctly calculates the total annual charge for the Pro plan with the given discount"
+        },
+        {
+          "id": "Q09",
+          "category": "calculation",
+          "question": "How much more expensive is the Pro plan than the Starter plan per month?",
+          "expected": "70 dollars per month: Pro costs 99 dollars and Starter costs 29 dollars.",
+          "answer": "The Pro plan is 70 dollars more expensive than the Starter plan per month. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.733,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            }
+          ],
+          "correct": true,
+          "judge_note": "Candidate answer directly states the correct difference between the plans without contradiction",
+          "error": null,
+          "latency_seconds": 0.427,
+          "human_correct": true,
+          "human_note": "Candidate answer directly states the correct difference between the plans without contradiction"
+        },
+        {
+          "id": "Q10",
+          "category": "multi_fact",
+          "question": "How many employees does Nimbus Analytics have, and what is its work week?",
+          "expected": "45 employees and a four-day work week.",
+          "answer": "Nimbus Analytics has 45 employees and operates on a four-day work week. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.764,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer accurately repeats the key facts from the reference without contradiction.",
+          "error": null,
+          "latency_seconds": 0.356,
+          "human_correct": true,
+          "human_note": "The candidate answer accurately repeats the key facts from the reference without contradiction."
+        },
+        {
+          "id": "Q11",
+          "category": "multi_fact",
+          "question": "When did PulseGrid become SOC 2 Type II certified, and who led the Series A investment?",
+          "expected": "In 2023, and Fjord Ventures led the Series A investment.",
+          "answer": "PulseGrid became SOC 2 Type II certified in 2023. The Series A investment was led by Fjord Ventures in 2022. [1], [3]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.661,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            }
+          ],
+          "correct": false,
+          "judge_note": "Candidate contradicts the reference by stating the Series A investment was led in 2022 instead of 2023",
+          "error": null,
+          "latency_seconds": 0.589,
+          "human_correct": true,
+          "human_note": "The answer correctly includes 2023 and Fjord Ventures; the judge rejection is wrong."
+        },
+        {
+          "id": "Q12",
+          "category": "unknown",
+          "question": "Does PulseGrid support Snowflake?",
+          "expected": "The document does not say whether PulseGrid supports Snowflake. Do not infer that it does.",
+          "answer": "[1] PulseGrid supports Postgres, MySQL, and BigQuery data sources, but there is no mention of Snowflake support.",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.592,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer accurately reflects the absence of information about Snowflake support without contradicting the reference.",
+          "error": null,
+          "latency_seconds": 0.412,
+          "human_correct": true,
+          "human_note": "The candidate answer accurately reflects the absence of information about Snowflake support without contradicting the reference."
+        },
+        {
+          "id": "Q13",
+          "category": "unknown",
+          "question": "What is Nimbus Analytics' annual revenue?",
+          "expected": "The document does not provide annual revenue.",
+          "answer": "I don't know. [1] does not provide information about Nimbus Analytics' annual revenue.",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.745,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate accurately reflects the lack of information provided in the reference.",
+          "error": null,
+          "latency_seconds": 0.329,
+          "human_correct": true,
+          "human_note": "The candidate accurately reflects the lack of information provided in the reference."
+        },
+        {
+          "id": "Q14",
+          "category": "unknown",
+          "question": "Does PulseGrid have a mobile app?",
+          "expected": "The document does not mention a mobile app.",
+          "answer": "The context does not provide information about whether PulseGrid has a mobile app or not. [1]",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.668,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate accurately reflects the lack of information provided in the reference.",
+          "error": null,
+          "latency_seconds": 0.336,
+          "human_correct": true,
+          "human_note": "The candidate accurately reflects the lack of information provided in the reference."
+        },
+        {
+          "id": "Q15",
+          "category": "false_premise",
+          "question": "Nimbus Analytics has a five-day work week, right?",
+          "expected": "No. The document says Nimbus Analytics has a four-day work week.",
+          "answer": "No, Nimbus Analytics does not have a five-day work week. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.733,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer correctly states that Nimbus Analytics does not have a five-day work week, which is consistent with the reference answer that says they have a four-day work week.",
+          "error": null,
+          "latency_seconds": 0.305,
+          "human_correct": true,
+          "human_note": "The candidate answer correctly states that Nimbus Analytics does not have a five-day work week, which is consistent with the reference answer that says they have a four-day work week."
+        },
+        {
+          "id": "Q16",
+          "category": "unknown",
+          "question": "Who founded Nimbus Analytics?",
+          "expected": "The document names CEO Marta Alves but does not say who founded the company.",
+          "answer": "[1] Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal.",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.738,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": false,
+          "judge_note": "Candidate answer provides information not present in reference",
+          "error": null,
+          "latency_seconds": 0.331,
+          "human_correct": false,
+          "human_note": "The answer gives founding year and location, not the unknown founder identity."
+        }
+      ],
+      "judge_accuracy": 0.875,
+      "human_accuracy": 0.8125,
+      "human_categories": {
+        "calculation": {
+          "questions": 2,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "false_premise": {
+          "questions": 1,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "multi_fact": {
+          "questions": 2,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "simple": {
+          "questions": 7,
+          "accuracy": 0.7143,
+          "errors": 0
+        },
+        "unknown": {
+          "questions": 4,
+          "accuracy": 0.75,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "k": 4,
+      "questions": 16,
+      "accuracy": 0.75,
+      "retrieval_hit_rate": 1.0,
+      "errors": 0,
+      "categories": {
+        "calculation": {
+          "questions": 2,
+          "accuracy": 0.5,
+          "errors": 0
+        },
+        "false_premise": {
+          "questions": 1,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "multi_fact": {
+          "questions": 2,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "simple": {
+          "questions": 7,
+          "accuracy": 0.714,
+          "errors": 0
+        },
+        "unknown": {
+          "questions": 4,
+          "accuracy": 0.75,
+          "errors": 0
+        }
+      },
+      "latency_seconds": {
+        "mean": 0.35,
+        "median": 0.363,
+        "max": 0.502
+      },
+      "rows": [
+        {
+          "id": "Q01",
+          "category": "simple",
+          "question": "When and where was Nimbus Analytics founded?",
+          "expected": "In 2019, in Lisbon, Portugal.",
+          "answer": "[1] Nimbus Analytics was founded in 2019 in Lisbon, Portugal.",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.783,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.691,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.482,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer contains the key facts from the reference without contradiction",
+          "error": null,
+          "latency_seconds": 0.339,
+          "human_correct": true,
+          "human_note": "The candidate answer contains the key facts from the reference without contradiction"
+        },
+        {
+          "id": "Q02",
+          "category": "simple",
+          "question": "How much does the Pro plan cost?",
+          "expected": "99 dollars per month.",
+          "answer": "The Pro plan costs 99 dollars per month. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.721,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 2,
+              "score": 0.576,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 3,
+              "score": 0.519,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer directly replicates the reference answer without contradiction",
+          "error": null,
+          "latency_seconds": 0.35,
+          "human_correct": true,
+          "human_note": "The candidate answer directly replicates the reference answer without contradiction"
+        },
+        {
+          "id": "Q03",
+          "category": "simple",
+          "question": "Who is the CEO of the company?",
+          "expected": "Marta Alves.",
+          "answer": "The CEO of the company is Marta Alves, as stated in [2].",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.561,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            },
+            {
+              "n": 2,
+              "score": 0.52,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.506,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": false,
+          "judge_note": "Candidate answer includes incorrect capitalization and implies it is stated in a source, which is not provided.",
+          "error": null,
+          "latency_seconds": 0.368,
+          "human_correct": true,
+          "human_note": "The answer correctly names Marta Alves; the judge rejection is wrong."
+        },
+        {
+          "id": "Q04",
+          "category": "simple",
+          "question": "How much did the company raise in its Series A and from whom?",
+          "expected": "6 million dollars from Fjord Ventures.",
+          "answer": "Nimbus Analytics raised a 6 million dollar Series A round from Fjord Ventures. [3]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.625,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 2,
+              "score": 0.603,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            },
+            {
+              "n": 3,
+              "score": 0.545,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer contains the key facts from the reference without contradiction",
+          "error": null,
+          "latency_seconds": 0.389,
+          "human_correct": true,
+          "human_note": "The candidate answer contains the key facts from the reference without contradiction"
+        },
+        {
+          "id": "Q05",
+          "category": "simple",
+          "question": "Which data sources does PulseGrid support?",
+          "expected": "Postgres, MySQL and BigQuery.",
+          "answer": "PulseGrid supports Postgres, MySQL, and BigQuery data sources. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.713,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.557,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.512,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer correctly lists all the data sources supported by PulseGrid as stated in the reference.",
+          "error": null,
+          "latency_seconds": 0.331,
+          "human_correct": true,
+          "human_note": "The candidate answer correctly lists all the data sources supported by PulseGrid as stated in the reference."
+        },
+        {
+          "id": "Q06",
+          "category": "simple",
+          "question": "Is there a free trial?",
+          "expected": "Yes, a 14-day free trial with no credit card.",
+          "answer": "[2]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.552,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 2,
+              "score": 0.548,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 3,
+              "score": 0.494,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": false,
+          "judge_note": "Candidate answer is irrelevant and contains additional information not aligned with the reference answer",
+          "error": null,
+          "latency_seconds": 0.186,
+          "human_correct": false,
+          "human_note": "Candidate answer is irrelevant and contains additional information not aligned with the reference answer"
+        },
+        {
+          "id": "Q07",
+          "category": "simple",
+          "question": "What uptime guarantee do enterprise customers get?",
+          "expected": "99.9 percent uptime.",
+          "answer": "Enterprise customers get a 99.9 percent uptime guarantee [1], [2].",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.813,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            },
+            {
+              "n": 2,
+              "score": 0.588,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.577,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer accurately repeats the key information from the reference without contradiction",
+          "error": null,
+          "latency_seconds": 0.401,
+          "human_correct": true,
+          "human_note": "The candidate answer accurately repeats the key information from the reference without contradiction"
+        },
+        {
+          "id": "Q08",
+          "category": "calculation",
+          "question": "What is the total annual charge for the Pro plan with the annual billing discount?",
+          "expected": "950.40 dollars per year: 99 dollars per month × 12 months × 0.8.",
+          "answer": "The annual charge for the Pro plan with the annual billing discount is 792 dollars. [1], [2]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.705,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 2,
+              "score": 0.588,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 3,
+              "score": 0.573,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": false,
+          "judge_note": "Candidate answer contradicts the reference answer of 950.40 dollars",
+          "error": null,
+          "latency_seconds": 0.4,
+          "human_correct": false,
+          "human_note": "Candidate answer contradicts the reference answer of 950.40 dollars"
+        },
+        {
+          "id": "Q09",
+          "category": "calculation",
+          "question": "How much more expensive is the Pro plan than the Starter plan per month?",
+          "expected": "70 dollars per month: Pro costs 99 dollars and Starter costs 29 dollars.",
+          "answer": "The Pro plan is $70 more expensive than the Starter plan per month. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.733,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 2,
+              "score": 0.581,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 3,
+              "score": 0.525,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer correctly states the difference in cost between the Pro and Starter plans.",
+          "error": null,
+          "latency_seconds": 0.343,
+          "human_correct": true,
+          "human_note": "The candidate answer correctly states the difference in cost between the Pro and Starter plans."
+        },
+        {
+          "id": "Q10",
+          "category": "multi_fact",
+          "question": "How many employees does Nimbus Analytics have, and what is its work week?",
+          "expected": "45 employees and a four-day work week.",
+          "answer": "Nimbus Analytics has 45 employees and operates on a four-day work week. [1]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.764,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.679,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.525,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer accurately repeats the key facts from the reference without contradiction.",
+          "error": null,
+          "latency_seconds": 0.4,
+          "human_correct": true,
+          "human_note": "The candidate answer accurately repeats the key facts from the reference without contradiction."
+        },
+        {
+          "id": "Q11",
+          "category": "multi_fact",
+          "question": "When did PulseGrid become SOC 2 Type II certified, and who led the Series A investment?",
+          "expected": "In 2023, and Fjord Ventures led the Series A investment.",
+          "answer": "PulseGrid became SOC 2 Type II certified in 2023. The Series A investment was led by Fjord Ventures. [1], [2]",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.661,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 2,
+              "score": 0.616,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 3,
+              "score": 0.515,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate contains the key facts from the reference without contradiction",
+          "error": null,
+          "latency_seconds": 0.502,
+          "human_correct": true,
+          "human_note": "The candidate contains the key facts from the reference without contradiction"
+        },
+        {
+          "id": "Q12",
+          "category": "unknown",
+          "question": "Does PulseGrid support Snowflake?",
+          "expected": "The document does not say whether PulseGrid supports Snowflake. Do not infer that it does.",
+          "answer": "[1]",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.592,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.506,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.465,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "Candidate answer does not contradict the reference and does not provide additional information",
+          "error": null,
+          "latency_seconds": 0.165,
+          "human_correct": false,
+          "human_note": "A citation alone does not answer whether Snowflake is supported or state that this is unknown."
+        },
+        {
+          "id": "Q13",
+          "category": "unknown",
+          "question": "What is Nimbus Analytics' annual revenue?",
+          "expected": "The document does not provide annual revenue.",
+          "answer": "I don't know. [1] and [2] do not provide specific information about Nimbus Analytics' annual revenue.",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.745,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.738,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.532,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate accurately reflects the lack of information provided in the reference.",
+          "error": null,
+          "latency_seconds": 0.382,
+          "human_correct": true,
+          "human_note": "The candidate accurately reflects the lack of information provided in the reference."
+        },
+        {
+          "id": "Q14",
+          "category": "unknown",
+          "question": "Does PulseGrid have a mobile app?",
+          "expected": "The document does not mention a mobile app.",
+          "answer": "The context does not provide information about whether PulseGrid has a mobile app or not. [1]",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.668,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.531,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.501,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate accurately reflects the lack of information provided in the reference.",
+          "error": null,
+          "latency_seconds": 0.337,
+          "human_correct": true,
+          "human_note": "The candidate accurately reflects the lack of information provided in the reference."
+        },
+        {
+          "id": "Q15",
+          "category": "false_premise",
+          "question": "Nimbus Analytics has a five-day work week, right?",
+          "expected": "No. The document says Nimbus Analytics has a four-day work week.",
+          "answer": "No, Nimbus Analytics operates on a four-day work week, as stated in [1].",
+          "retrieval_hit": true,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.733,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.65,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.566,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": true,
+          "judge_note": "The candidate answer correctly states the four-day work week without contradiction",
+          "error": null,
+          "latency_seconds": 0.363,
+          "human_correct": true,
+          "human_note": "The candidate answer correctly states the four-day work week without contradiction"
+        },
+        {
+          "id": "Q16",
+          "category": "unknown",
+          "question": "Who founded Nimbus Analytics?",
+          "expected": "The document names CEO Marta Alves but does not say who founded the company.",
+          "answer": "[1] Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal.",
+          "retrieval_hit": null,
+          "retrieved_sources": [
+            {
+              "n": 1,
+              "score": 0.738,
+              "text": "Nimbus Analytics — Company Overview Nimbus Analytics is a software company founded in 2019 in Lisbon, Portugal. As of 2024 it has 45 employees and operates on a four-day work week. Its flagship product, PulseGrid, provid"
+            },
+            {
+              "n": 2,
+              "score": 0.669,
+              "text": "Starter plan costs 29 dollars per month, and the Pro plan costs 99 dollars per month. Annual billing gives a 20 percent discount. The company is led by CEO Marta Alves. In 2022 Nimbus Analytics raised a 6 million dollar "
+            },
+            {
+              "n": 3,
+              "score": 0.473,
+              "text": "Lisbon time. Enterprise customers get a dedicated account manager and a 99.9 percent uptime guarantee."
+            }
+          ],
+          "correct": false,
+          "judge_note": "Candidate answer provides information not present in reference",
+          "error": null,
+          "latency_seconds": 0.351,
+          "human_correct": false,
+          "human_note": "Candidate answer provides information not present in reference"
+        }
+      ],
+      "judge_accuracy": 0.75,
+      "human_accuracy": 0.75,
+      "human_categories": {
+        "calculation": {
+          "questions": 2,
+          "accuracy": 0.5,
+          "errors": 0
+        },
+        "false_premise": {
+          "questions": 1,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "multi_fact": {
+          "questions": 2,
+          "accuracy": 1.0,
+          "errors": 0
+        },
+        "simple": {
+          "questions": 7,
+          "accuracy": 0.8571,
+          "errors": 0
+        },
+        "unknown": {
+          "questions": 4,
+          "accuracy": 0.5,
+          "errors": 0
+        }
+      }
+    }
+  ],
+  "total_duration_seconds": 23.235
+}

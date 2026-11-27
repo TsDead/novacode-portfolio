@@ -1,10 +1,9 @@
-// Главная и AI-страница: язык, переводы, внедрение ИИ, калькулятор, услуги, кейсы, меню, контакты, демо-чат.
+// Главная LLM-оценки, публичный отчёт и AI-страница для работодателей.
 const { test, expect } = require('@playwright/test');
 const { presetLang } = require('./helpers');
 
 const CYRILLIC = /[А-Яа-яЁё]/;
 
-/** Открыть главную (приветственного окна больше нет). */
 async function openHome(page, url = '/index.html') {
   await page.goto(url);
 }
@@ -51,7 +50,6 @@ for (const path of ['index.html', 'ai.html']) {
         if (!el || el.closest('script, style, [hidden], .langgate, .visually-hidden')) continue;
         if (rx.test(n.textContent)) out.push(`<${el.tagName.toLowerCase()} class="${el.className}"> ${n.textContent.trim().slice(0, 50)}`);
       }
-      // aria-label тоже должны переводиться
       document.querySelectorAll('[data-i18n-aria]').forEach(e => { if (rx.test(e.getAttribute('aria-label'))) out.push('aria-label: ' + e.getAttribute('aria-label')); });
       return out;
     }, CYRILLIC.source);
@@ -62,59 +60,48 @@ for (const path of ['index.html', 'ai.html']) {
 test.describe('главная', () => {
   test.beforeEach(async ({ page }) => { await presetLang(page); await openHome(page); });
 
-  test('первый экран: внедрение ИИ, кнопки разбора и звонка, отзывы на Авито', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('теряет заявки');
-    await expect(page.locator('.hero__actions a.btn').first()).toHaveAttribute('href', 'https://t.me/n0vacode');
-    await expect(page.locator('.hero__actions a[href="tel:+79105650340"]')).toHaveCount(1);
-    await expect(page.locator('.revbadge')).toContainText('отзывов на Авито');
+  test('первый экран: LLM-оценка, пример, Telegram и честная пометка об отзывах', async ({ page }) => {
+    await expect(page.locator('h1')).toContainText('ошибается ваш ИИ-ассистент');
+    await expect(page.locator('.hero__actions a.btn').first()).toHaveAttribute('href', 'evaluation.html');
+    await expect(page.locator('.hero__actions a[href="https://t.me/n0vacode"]')).toHaveCount(1);
+    await expect(page.locator('.audit-card')).toContainText('81,25%');
+    await expect(page.locator('.audit-card')).toContainText('32 ответа');
+    await expect(page.locator('.revbadge')).toContainText('не об LLM-проверках');
     await page.locator('.revbadge').click();
     await expect(page.locator('#reviews')).toBeInViewport();
   });
 
-  test('лестница внедрения: четыре шага, разбор бесплатный, ссылка на подробности', async ({ page }) => {
+  test('процесс: четыре шага, объём, предоплата и цена', async ({ page }) => {
     const steps = page.locator('.ladder li');
     await expect(steps).toHaveCount(4);
-    await expect(steps.first()).toContainText('бесплатно');
-    await expect(steps.nth(2)).toContainText('30');
-    await expect(page.locator('#services a[href="vnedrenie.html"]')).toHaveCount(1);
+    await expect(steps.first()).toContainText('50% предоплаты');
+    await expect(steps.nth(1)).toContainText('100–200');
+    await expect(steps.last()).toContainText('80 000 ₽');
+    await expect(page.locator('#services')).not.toContainText('бесплатно');
   });
 
-  test('калькулятор потерь пересчитывает сумму и переключает режим', async ({ page }) => {
-    const loss = page.locator('#loss');
-    await expect(loss).toHaveText('180 000 ₽');        // 10 заявок × 30 дней × 20% × 30% × 10 000 ₽
-    await page.locator('#check').fill('20000');
-    await expect(loss).toHaveText('360 000 ₽');
-    await page.locator('[data-mode="routine"]').click();
-    await expect(page.locator('#fRoutine')).toBeVisible();
-    await expect(loss).toHaveText('52 800 ₽');         // 3 сотрудника × 2 ч × 22 дня × 400 ₽
-    await expect(page.locator('#calc a.btn')).toHaveAttribute('href', 'https://t.me/n0vacode');
+  test('публичный пример: реальная ошибка, ограничения и ссылка на отчёт', async ({ page }) => {
+    await expect(page.locator('#example')).toContainText('950,40 $');
+    await expect(page.locator('#example')).toContainText('792 $');
+    await expect(page.locator('#example')).toContainText('не независимый эксперт-человек');
+    await page.locator('#example a[href="evaluation.html"]').click();
+    await expect(page).toHaveURL(/evaluation\.html$/);
+    await expect(page.locator('h1')).toContainText('Публичный пример оценки');
   });
 
-  test('четыре быстрых решения с ценой, составом и действием', async ({ page }) => {
-    const cards = page.locator('#quick .svc__card');
-    await expect(cards).toHaveCount(4);
-    for (const card of await cards.all()) {
-      await expect(card.locator('h3')).not.toBeEmpty();
-      await expect(card.locator('.svc__price b')).toHaveText(/\d.*₽/);
-      await expect(card.locator('.svc__inc')).toContainText('Входит');
-      await expect(card.locator('a.link')).toHaveAttribute('href', /^(https:\/\/t\.me\/n0vacode|nfc\.html)$/);
-    }
+  test('результат: четыре составляющих и фиксированный спринт', async ({ page }) => {
+    await expect(page.locator('#quick .deliverables article')).toHaveCount(4);
+    await expect(page.locator('#quick .scope')).toContainText('80 000 ₽');
+    await expect(page.locator('#quick .scope')).toContainText('50% предоплаты');
+    await expect(page.locator('#quick .scope a.btn')).toHaveAttribute('href', 'https://t.me/n0vacode');
   });
 
-  test('«Пример» в карточке услуги открывает нужный кейс', async ({ page }) => {
-    for (const [card, name] of [['#svc-shop', 'YFB Store'], ['#svc-web', 'Кумиры Северной Пальмиры'], ['#svc-bot', 'BarBot']]) {
-      await page.locator(`${card} .svc__ex`).click();
-      await expect(page.locator('#work')).toBeInViewport();
-      await page.waitForTimeout(400);   // пока страница едет к кейсам, наведение мыши не должно перебить выбор
-      await expect(page.locator('.pitem__btn[aria-expanded="true"] .pitem__name')).toHaveText(name);
-    }
-  });
-
-  test('в «Работах» только клиентские кейсы, кейс открывается и раскрывается', async ({ page }) => {
+  test('кейсы: шесть работ, изображения и раскрытие подробностей', async ({ page }) => {
     const names = await page.locator('.pitem__name').allTextContents();
     expect(names).toEqual(['YFB Store', 'BarBot', 'Кумиры Северной Пальмиры', 'Ремонт квартир', 'AI-генератор карточек', 'Duallix']);
+    await expect(page.locator('#work')).toContainText('Это не кейсы LLM-оценки');
     await expect(page.locator('.pfilter')).toHaveCount(0);
-    await expect(page.locator('#work .tags')).toHaveCount(0);   // стек технологий заказчику не показываем
+    await expect(page.locator('#work .tags')).toHaveCount(0);
     await page.locator('.pitem__btn', { hasText: 'Ремонт квартир' }).click();
     await expect(page.locator('.stage .stage__line')).toContainText('цену ремонта');
     const more = page.locator('.stage .more');
@@ -123,8 +110,14 @@ test.describe('главная', () => {
     await expect(page.locator('.stage .details')).toHaveClass(/is-open/);
   });
 
+  test('квалификация отделяет оценку качества от аудита безопасности', async ({ page }) => {
+    await expect(page.locator('#fit .fit-grid > div')).toHaveCount(3);
+    await expect(page.locator('#fit')).toContainText('не сертификация');
+    await expect(page.locator('#fit')).toContainText('аудит безопасности');
+  });
+
   test('пункты меню ведут к своим разделам', async ({ page, isMobile }) => {
-    for (const [href, id] of [['#services', 'services'], ['#calc', 'calc'], ['#quick', 'quick'], ['#work', 'work'], ['#reviews', 'reviews'], ['#contact', 'contact']]) {
+    for (const [href, id] of [['#services', 'services'], ['#example', 'example'], ['#work', 'work'], ['#quick', 'quick'], ['#contact', 'contact']]) {
       if (isMobile) await page.locator('#burger').click();
       await page.locator(`.nav a[href="${href}"]`).click();
       await expect(page.locator('#' + id)).toBeInViewport();
@@ -134,6 +127,7 @@ test.describe('главная', () => {
 
   test('блок отзывов: четыре отзыва и ссылка на профиль Авито', async ({ page }) => {
     await expect(page.locator('#reviews .rev')).toHaveCount(4);
+    await expect(page.locator('#reviews')).toContainText('Это не отзывы на LLM-проверки');
     await expect(page.locator('#reviews a[href="https://www.avito.ru/brands/bef6b6dd2afa4adc1995c39daeae428e"]')).toHaveCount(1);
   });
 
@@ -153,23 +147,54 @@ test.describe('главная', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('stepchikcrypto@gmail.com');
   });
 
-  test('ночной чат сам проигрывается и показывает заявку в CRM', async ({ page }) => {
-    await page.locator('#chat').scrollIntoViewIfNeeded();
-    await expect(page.locator('#chatLog .crm')).toHaveClass(/on/, { timeout: 10_000 });
-    await expect(page.locator('#chatNote')).toHaveText('Менеджер спит. Заявка не потерялась.');
-    await expect(page.locator('#chatReplay')).toBeEnabled();
-  });
-
-  test('на телефоне внизу закреплены кнопки «Написать» и «Позвонить»', async ({ page, isMobile }) => {
+  test('на телефоне закреплены Telegram и ссылка на пример', async ({ page, isMobile }) => {
     const bar = page.locator('#mcta');
     if (!isMobile) { await expect(bar).toBeHidden(); return; }
     await expect(bar).toBeVisible();
-    await expect(bar.locator('a[href="tel:+79105650340"]')).toBeVisible();
+    await expect(bar.locator('a[href="https://t.me/n0vacode"]')).toBeVisible();
+    await expect(bar.locator('a[href="evaluation.html"]')).toBeVisible();
   });
 
   test('ссылки в подвале: политика конфиденциальности', async ({ page }) => {
     await page.locator('.foot a[href="privacy.html"]').click();
     await expect(page).toHaveURL(/privacy\.html$/);
+  });
+
+  test('с клавиатуры доступен переход к содержанию', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/index\.html#main$/);
+  });
+
+  test('уменьшенная анимация не скрывает текст и раскрываемые блоки', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.locator('.hero__line .caret')).toHaveCount(0);
+    await expect(page.locator('.hero__line')).toContainText('100–200');
+    const hidden = await page.locator('[data-reveal]').evaluateAll(els => els.filter(el => getComputedStyle(el).opacity !== '1').length);
+    expect(hidden).toBe(0);
+  });
+});
+
+test.describe('публичный отчёт', () => {
+  test.beforeEach(async ({ page }) => { await page.goto('/evaluation.html'); });
+
+  test('фильтр показывает пять вопросов с ошибками', async ({ page }) => {
+    await expect(page.locator('.question')).toHaveCount(16);
+    await page.locator('[data-filter="errors"]').click();
+    await expect(page.locator('.question:visible')).toHaveCount(5);
+    await expect(page.locator('[data-filter="errors"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-filter="calculation"]').click();
+    await expect(page.locator('.question:visible')).toHaveCount(2);
+  });
+
+  test('источники раскрываются, есть сырой JSON и возврат на главную', async ({ page }) => {
+    await page.locator('.sources summary').first().click();
+    await expect(page.locator('.sources').first()).toHaveAttribute('open', '');
+    await expect(page.locator('a[href="evaluation-results.json"]')).toHaveCount(1);
+    await page.locator('.brand[href="index.html"]').click();
+    await expect(page).toHaveURL(/index\.html$/);
   });
 });
 

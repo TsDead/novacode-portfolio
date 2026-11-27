@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVACODE — внедрение ИИ, боты и сайты для бизнеса в Рязани</title>
-<meta name="description" content="NOVACODE (новакод), Степан Бедин, Рязань: нахожу, где бизнес теряет заявки и время, и закрываю это ИИ. Бесплатный разбор в вашем офисе. Также боты, магазины в Telegram, сайты и NFC-метки от 3 500 ₽.">
+<title>NOVACODE — независимая оценка качества LLM-систем</title>
+<meta name="description" content="Проверю ваш ИИ-ассистент на 100–200 реальных примерах: ошибки, источники, задержка и стоимость. Таблица доказательств и приоритеты исправлений. 80 000 ₽, 50% предоплаты.">
 <meta name="theme-color" content="#1C1A18">
 <meta name="p:domain_verify" content="3f037aee9a0c290344af8c0b0fd63c8a"/>
 <link rel="canonical" href="https://new-coder.ru/">
@@ -13,15 +13,15 @@
 <link rel="icon" href="icons/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta property="og:site_name" content="NOVACODE">
-<meta property="og:title" content="NOVACODE — Telegram-боты, магазины и сайты для бизнеса">
-<meta property="og:description" content="Боты для записи и заявок, магазины в Telegram, сайты и NFC-метки для отзывов. От 3 500 ₽.">
+<meta property="og:title" content="NOVACODE — оценка качества LLM-систем">
+<meta property="og:description" content="Покажу, где ваш ИИ-ассистент ошибается, и почему. Публичный пример проверки RAG: 16 вопросов, 32 ответа, ручная сверка.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://new-coder.ru/">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:image" content="https://new-coder.ru/icons/favicon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="NOVACODE — Telegram-боты, магазины и сайты для бизнеса">
-<meta name="twitter:description" content="Боты, магазины в Telegram, сайты и NFC-метки для бизнеса. От 3 500 ₽.">
+<meta name="twitter:title" content="NOVACODE — оценка качества LLM-систем">
+<meta name="twitter:description" content="Ошибки, источники, задержка и стоимость ИИ-ассистента на реальных примерах.">
 <meta name="twitter:image" content="https://new-coder.ru/icons/favicon-512.png">
 <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
   "founder": {
     "@type": "Person",
     "name": "Степан Бедин",
-    "jobTitle": "Внедрение ИИ в бизнес",
+    "jobTitle": "Независимая оценка качества LLM-систем",
     "url": "https://new-coder.ru/"
   },
   "sameAs": [
@@ -49,7 +49,7 @@
 <link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261027-2">
+<link rel="stylesheet" href="style.css?v=20261127-2">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -57,14 +57,13 @@
 
 <header class="top" id="top">
   <div class="top__inner">
-    <a class="mark" href="#main" aria-label="NOVACODE, в начало">NOVA<span>CODE</span></a>
+    <a class="mark" href="#main" aria-label="NOVACODE, в начало" data-i18n-aria="mark.home">NOVA<span>CODE</span></a>
     <nav class="nav" id="nav" aria-label="Разделы" data-i18n-aria="navLabel">
       <ul>
-        <li><a href="#services" data-i18n="nav.impl">Внедрение ИИ</a></li>
-        <li><a href="#calc" data-i18n="nav.calc">Калькулятор потерь</a></li>
-        <li><a href="#quick" data-i18n="nav.quick">Боты и сайты</a></li>
-        <li><a href="#work" data-i18n="nav.work">Работы</a></li>
-        <li><a href="#reviews" data-i18n="nav.rev">Отзывы</a></li>
+        <li><a href="#services" data-i18n="nav.impl">Как проверяю</a></li>
+        <li><a href="#example" data-i18n="nav.example">Пример</a></li>
+        <li><a href="#work" data-i18n="nav.work">Кейсы</a></li>
+        <li><a href="#quick" data-i18n="nav.quick">Что получите</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
       </ul>
       <a class="nav__tg" href="https://t.me/n0vacode" target="_blank" rel="noopener">@n0vacode</a>
@@ -80,193 +79,144 @@
 </header>
 
 <main id="main">
-
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero--evaluation" aria-labelledby="hero-title">
     <div class="hero__text">
-      <p class="hero__eyebrow" data-i18n="h.role">Внедрение ИИ · Рязань</p>
-      <h1 id="hero-title" class="hero__name hero__name--offer hero__name--long"><span class="name" id="name" data-i18n="h.name">Найду, где бизнес теряет заявки, и&nbsp;закрою это&nbsp;ИИ</span></h1>
-      <p class="hero__line" data-i18n="h.line">Отвечаю вашим клиентам 24/7, забираю рутину у&nbsp;сотрудников и&nbsp;показываю результат в&nbsp;рублях. Начинаем с&nbsp;бесплатного разбора.</p>
+      <p class="hero__eyebrow" data-i18n="h.role">Независимая оценка LLM-систем · удалённо</p>
+      <h1 id="hero-title" class="hero__name hero__name--offer hero__name--long"><span class="name" id="name" data-i18n="h.name">Покажу, где ошибается ваш ИИ-ассистент</span></h1>
+      <p class="hero__line" data-i18n="h.line">Проверю на&nbsp;100–200 реальных вопросах: какие ответы неверны, какие документы не&nbsp;найдены и&nbsp;сколько стоит каждый запрос. Вы&nbsp;получите доказательства и&nbsp;приоритеты исправлений, а&nbsp;не&nbsp;общее мнение об&nbsp;ИИ.</p>
       <div class="hero__actions">
-        <a class="btn" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="hero.cta">Бесплатный разбор</a>
-        <a class="btn btn--ghost" href="tel:+79105650340" data-i18n="hero.call">Позвонить</a>
+        <a class="btn" href="evaluation.html" data-i18n="hero.cta">Посмотреть пример проверки</a>
+        <a class="btn btn--ghost" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="hero.discuss">Обсудить проверку</a>
       </div>
       <a class="revbadge" href="#reviews">
         <span class="revbadge__stars" aria-hidden="true">★★★★★</span>
-        <span><b data-i18n="rb.n">25+ отзывов на Авито</b><small data-i18n="rb.t">читать отзывы</small></span>
+        <span><b data-i18n="rb.n">25+ отзывов на Авито</b><small data-i18n="rb.t">о разных услугах, не об LLM-проверках</small></span>
       </a>
       <ul class="hero__facts">
-        <li data-i18n="h.f1">Приеду к вам в офис</li>
-        <li data-i18n="h.f2">Самозанятый, выдаю чек</li>
-        <li data-i18n="h.f3">Данные остаются в России</li>
+        <li data-i18n="h.f1">100–200 реальных примеров</li>
+        <li data-i18n="h.f2">80 000 ₽ · 50% предоплаты</li>
+        <li data-i18n="h.f3">Данные — в согласованном контуре</li>
       </ul>
     </div>
 
     <div class="hero__demo">
-      <div class="chat" id="chat" aria-label="Пример: ночью клиент пишет в компанию, ИИ уточняет детали и создаёт заявку в CRM" data-i18n-aria="chat.aria">
-        <div class="chat__bar">
-          <span class="chat__av" aria-hidden="true" data-i18n="chat.av">ИИ</span>
-          <div><b data-i18n="chat.biz">Ремонт и отделка</b><small data-i18n="chat.on">помощник на связи</small></div>
-          <span class="chat__clock">02:14</span>
+      <div class="audit-card" aria-label="Сводка публичной проверки RAG" data-i18n-aria="audit.aria">
+        <div class="audit-card__head"><span data-i18n="audit.tag">Публичный пример · RAG</span><span class="audit-card__status" data-i18n="audit.status">проверка завершена</span></div>
+        <h2 data-i18n="audit.title">32 ответа локальной модели</h2>
+        <p class="audit-card__sub" data-i18n="audit.sub">16 вопросов · две конфигурации · qwen2.5:3b</p>
+        <div class="audit-card__configs">
+          <div><span>k = 1</span><strong>81,25%</strong><small data-i18n="audit.accuracy">точность после сверки</small></div>
+          <div><span>k = 4</span><strong>75%</strong><small data-i18n="audit.accuracy">точность после сверки</small></div>
         </div>
-        <div class="chat__log" id="chatLog">
-          <div class="msg in"><span data-i18n="chat.m1">Здравствуйте! Сколько стоит ремонт ванной 6&nbsp;м²?</span><small>02:14</small></div>
-          <div class="msg out"><span data-i18n="chat.m2">Добрый вечер! Под ключ или только плитка? Есть проект или нужен замер?</span><small>02:14</small></div>
-          <div class="msg in"><span data-i18n="chat.m3">Под ключ, нужен замер</span><small>02:15</small></div>
-          <div class="msg out"><span data-i18n="chat.m4">Могу записать замерщика на завтра: 10:00 или 15:00?</span><small>02:15</small></div>
-          <div class="msg in">15:00<small>02:15</small></div>
-          <div class="crm"><b><i>✓</i><span data-i18n="chat.crm">Новая заявка в CRM</span></b><span class="crm__t" data-i18n="chat.crmT">Ремонт ванной под ключ, 6&nbsp;м², замер завтра в&nbsp;15:00</span><br><span data-i18n="chat.crmS">менеджер увидит утром</span></div>
-        </div>
-        <div class="chat__ctrl">
-          <span id="chatNote"></span>
-          <button type="button" id="chatReplay" data-i18n="chat.again">Ещё раз</button>
-        </div>
+        <div class="audit-card__row"><span data-i18n="audit.judge">Ошибок LLM-судьи найдено</span><b>5</b></div>
+        <div class="audit-card__row"><span data-i18n="audit.runs">Ошибок прогона</span><b>0</b></div>
+        <a class="link" href="evaluation.html" data-i18n="audit.link">Разобрать все 16 вопросов</a>
       </div>
     </div>
   </section>
 
-  <!-- AI IMPLEMENTATION: ladder -->
   <section class="svc" id="services" aria-labelledby="svc-title">
-    <p class="eyebrow" data-reveal><span class="eyebrow__n">01</span><span data-i18n="eb.impl">Внедрение ИИ</span></p>
-    <h2 id="svc-title" class="svc__title" data-reveal data-i18n="svc.title">Как я работаю с&nbsp;бизнесом</h2>
+    <p class="eyebrow" data-reveal><span class="eyebrow__n">01</span><span data-i18n="eb.impl">Процесс</span></p>
+    <h2 id="svc-title" class="svc__title" data-reveal data-i18n="svc.title">Как проходит проверка</h2>
     <ol class="ladder" data-reveal>
-      <li><b data-i18n="lad.1">Разбор</b><em class="free" data-i18n="lad.1p">бесплатно</em><span data-i18n="lad.1t">Приезжаю в&nbsp;офис на&nbsp;час, смотрю заявки и&nbsp;переписки. Отдаю карту: где и&nbsp;сколько вы теряете.</span></li>
-      <li><b data-i18n="lad.2">Пилот</b><em class="free" data-i18n="lad.2p">бесплатно первым 3&nbsp;компаниям</em><span data-i18n="lad.2t">Закрываю одну утечку за&nbsp;2–4 недели и&nbsp;меряю «до» и&nbsp;«после» на&nbsp;ваших заявках.</span></li>
-      <li><b data-i18n="lad.3">Внедрение</b><em data-i18n="lad.3p">от 30&nbsp;000&nbsp;₽</em><span data-i18n="lad.3t">Ответы клиентам 24/7, документы за&nbsp;минуты, вечерняя сводка владельцу. Подключаю к&nbsp;вашей CRM, таблицам и&nbsp;мессенджерам.</span></li>
-      <li><b data-i18n="lad.4">Поддержка</b><em data-i18n="lad.4p">по договорённости</em><span data-i18n="lad.4t">Обновляю базу знаний, проверяю качество ответов, раз в&nbsp;месяц присылаю отчёт в&nbsp;цифрах.</span></li>
-    </ol>
-    <p class="ladder__more" data-reveal><a class="link" href="vnedrenie.html" data-i18n="svc.aiA">Подробнее о внедрении</a></p>
-  </section>
-
-  <!-- CALCULATOR -->
-  <section class="svc calcsec" id="calc" aria-labelledby="calc-title">
-    <p class="eyebrow" data-reveal><span class="eyebrow__n">02</span><span data-i18n="eb.calc">Калькулятор</span></p>
-    <h2 id="calc-title" class="svc__title" data-reveal data-i18n="calc.title">Сколько вы теряете сейчас</h2>
-    <p class="calc__lead" data-i18n="calc.lead">Подставьте свои цифры. Считаем только их, никаких «средних по&nbsp;рынку».</p>
-    <div class="seg" role="radiogroup" aria-label="Что считаем" data-i18n-aria="calc.aria">
-      <button type="button" role="radio" aria-checked="true" data-mode="leads" data-i18n="calc.m1">Пропущенные заявки</button>
-      <button type="button" role="radio" aria-checked="false" data-mode="routine" data-i18n="calc.m2">Рутина сотрудников</button>
-    </div>
-    <div class="calc">
-      <div>
-        <div id="fLeads">
-          <div class="field"><label for="leads"><span data-i18n="calc.leads">Заявок в день</span> <output id="leadsOut"></output></label><input type="range" id="leads" min="1" max="100" step="1" value="10"></div>
-          <div class="field"><label for="missed"><span data-i18n="calc.missed">Без ответа или с ответом через час и дольше</span> <output id="missedOut"></output></label><input type="range" id="missed" min="5" max="60" step="5" value="20"></div>
-          <div class="field"><label for="conv"><span data-i18n="calc.conv">Сколько заявок обычно становятся продажей</span> <output id="convOut"></output></label><input type="range" id="conv" min="5" max="80" step="5" value="30"></div>
-          <div class="field"><label for="check"><span data-i18n="calc.check">Средний чек</span> <output id="checkOut"></output></label><input type="range" id="check" min="1000" max="300000" step="1000" value="10000"></div>
-        </div>
-        <div id="fRoutine" hidden>
-          <div class="field"><label for="staff"><span data-i18n="calc.staff">Сотрудников на однотипной работе</span> <output id="staffOut"></output></label><input type="range" id="staff" min="1" max="30" step="1" value="3"></div>
-          <div class="field"><label for="hours"><span data-i18n="calc.hours">Часов в день у каждого на одно и то же</span> <output id="hoursOut"></output></label><input type="range" id="hours" min="0.5" max="6" step="0.5" value="2"></div>
-          <div class="field"><label for="rate"><span data-i18n="calc.rate">Час работы сотрудника обходится вам в</span> <output id="rateOut"></output></label><input type="range" id="rate" min="200" max="2000" step="50" value="400"></div>
-        </div>
-      </div>
-      <div class="res" aria-live="polite">
-        <div class="res__cap0" id="resCap0"></div>
-        <div class="res__big" id="loss">0</div>
-        <div class="res__cap" id="resCap"></div>
-        <div class="res__sub" id="resSub"></div>
-        <a class="btn res__btn" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="calc.cta">Разобрать мои цифры бесплатно</a>
-      </div>
-    </div>
-    <p class="calc__note" data-i18n="calc.note">Это оценка по вашим же цифрам, не обещание. Точную картину даёт разбор: смотрим реальные заявки и переписки за последние недели.</p>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="svc" id="quick" aria-labelledby="quick-title">
-    <p class="eyebrow" data-reveal><span class="eyebrow__n">03</span><span data-i18n="eb.quick">Быстрые решения</span></p>
-    <h2 id="quick-title" class="svc__title" data-reveal data-i18n="quick.title">Боты и&nbsp;сайты от&nbsp;3&nbsp;500&nbsp;₽</h2>
-    <div class="svc__grid">
-      <article class="svc__card" id="svc-bot" data-reveal>
-        <span class="svc__num" aria-hidden="true">01</span>
-        <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>
-        <h3 data-i18n="svc.bot">Бот для записи и заявок</h3>
-        <button type="button" class="svc__ex" data-case="barbot" data-i18n="svc.botE">Пример: BarBot</button>
-        <p class="svc__text" data-i18n="svc.botT">Клиенты сами записываются и оставляют заявки, вы получаете всё в Telegram и таблице.</p>
-        <p class="svc__inc" data-i18n="svc.botI">Входит: настройка под ваши услуги, таблица заявок, 14 дней поддержки.</p>
-        <p class="svc__price"><b data-i18n="svc.botP">от 3 500 ₽</b><span data-i18n="svc.botD">1–3 дня</span></p>
-        <a class="link" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="svc.botA">Обсудить в Telegram</a>
-      </article>
-      <article class="svc__card" id="svc-shop" data-reveal>
-        <span class="svc__num" aria-hidden="true">02</span>
-        <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h13l-1.4 7.2a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5.6 4H3"/><circle cx="10" cy="20" r="1.2"/><circle cx="16" cy="20" r="1.2"/></svg></span>
-        <h3 data-i18n="svc.shop">Магазин в Telegram</h3>
-        <button type="button" class="svc__ex" data-case="yfb" data-i18n="svc.shopE">Пример: YFB Store</button>
-        <p class="svc__text" data-i18n="svc.shopT">Каталог, корзина и доставка прямо в Telegram. Товары подтягиваются из вашего канала.</p>
-        <p class="svc__inc" data-i18n="svc.shopI">Входит: каталог из вашего канала, корзина, доставка СДЭК, 14 дней поддержки.</p>
-        <p class="svc__price"><b data-i18n="svc.shopP">от 15 000 ₽</b><span data-i18n="svc.shopD">от 1 недели</span></p>
-        <a class="link" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="svc.shopA">Обсудить в Telegram</a>
-      </article>
-      <article class="svc__card" id="svc-web" data-reveal>
-        <span class="svc__num" aria-hidden="true">03</span>
-        <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
-        <h3 data-i18n="svc.web">Сайт или лендинг</h3>
-        <button type="button" class="svc__ex" data-case="holo" data-i18n="svc.webE">Пример: выставка голограмм</button>
-        <p class="svc__text" data-i18n="svc.webT">Страница с услугами, ценами и кнопкой связи. Сложнее, с калькулятором и двумя языками, от 10 000 ₽.</p>
-        <p class="svc__inc" data-i18n="svc.webI">Входит: структура и тексты, версия для телефона, кнопки связи.</p>
-        <p class="svc__price"><b data-i18n="svc.webP">от 5 000 ₽</b><span data-i18n="svc.webD">3–5 дней</span></p>
-        <a class="link" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="svc.webA">Обсудить в Telegram</a>
-      </article>
-      <article class="svc__card" id="svc-nfc" data-reveal>
-        <span class="svc__num" aria-hidden="true">04</span>
-        <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a13 13 0 0 1 0 17"/></svg></span>
-        <h3 data-i18n="svc.nfc">NFC-метки для отзывов</h3>
-        <p class="svc__text" data-i18n="svc.nfcT">Клиент прикладывает телефон к метке и сразу оставляет отзыв на Яндекс Картах.</p>
-        <p class="svc__inc" data-i18n="svc.nfcI">Входит: метка и ссылка прямо на ваши отзывы в Яндекс Картах.</p>
-        <p class="svc__price"><b data-i18n="svc.nfcP">от 1 990 ₽</b><span data-i18n="svc.nfcD">разово</span></p>
-        <a class="link" href="nfc.html" data-i18n="svc.nfcA">Подробнее о метках</a>
-      </article>
-    </div>
-    <p class="svc__more" data-reveal data-i18n="svc.more">Ещё: бот под задачу с оплатами, таблицами и CRM — от 15 000 ₽. AI-генератор карточек для Wildberries и Ozon — 15 000 ₽.</p>
-    <ol class="steps" data-reveal>
-      <li><b data-i18n="step1">Разговор</b><span data-i18n="step1t">план, срок и цена до начала</span></li>
-      <li><b data-i18n="step2">Разработка</b><span data-i18n="step2t">показываю версии по ходу</span></li>
-      <li><b data-i18n="step3">Запуск</b><span data-i18n="step3t">и 14 дней поддержки бесплатно</span></li>
+      <li><b data-i18n="lad.1">Запуск</b><em data-i18n="lad.1p">50% предоплаты</em><span data-i18n="lad.1t">Фиксируем задачу ассистента, критерии ошибок, конфигурации и&nbsp;правила работы с&nbsp;данными.</span></li>
+      <li><b data-i18n="lad.2">Набор примеров</b><em data-i18n="lad.2p">100–200 вопросов</em><span data-i18n="lad.2t">Берём реальные сценарии, добавляем неизвестное, расчёты и&nbsp;ложные предпосылки. Задаём ожидаемые ответы.</span></li>
+      <li><b data-i18n="lad.3">Прогон</b><em data-i18n="lad.3p">ответы сохраняются</em><span data-i18n="lad.3t">Сравниваем согласованные настройки, найденные источники, задержку, сбои и&nbsp;стоимость.</span></li>
+      <li><b data-i18n="lad.4">Отчёт</b><em data-i18n="lad.4p">80 000 ₽ за спринт</em><span data-i18n="lad.4t">Группирую ошибки по&nbsp;причинам и&nbsp;отдаю таблицу доказательств с&nbsp;приоритетами исправлений.</span></li>
     </ol>
   </section>
 
-  <!-- WORK -->
+  <section class="svc svc--panel" id="example" aria-labelledby="example-title">
+    <p class="eyebrow" data-reveal><span class="eyebrow__n">02</span><span data-i18n="eb.example">Доказательства</span></p>
+    <h2 id="example-title" class="svc__title" data-reveal data-i18n="example.title">Модель ошиблась даже в&nbsp;проверке самой себя</h2>
+    <p class="calc__lead" data-reveal data-i18n="example.lead">В&nbsp;публичном примере локальная qwen2.5:3b ответила на&nbsp;16 вопросов в&nbsp;двух конфигурациях RAG. Ручная сверка Kimi исправила пять решений LLM-судьи.</p>
+    <div class="evidence" data-reveal>
+      <div class="evidence__case">
+        <span class="evidence__label" data-i18n="example.case">Ошибка в расчёте · k = 4</span>
+        <h3 data-i18n="example.question">Сколько стоит Pro за год со скидкой 20%?</h3>
+        <dl class="evidence__answers">
+          <div><dt data-i18n="example.expected">Ожидалось</dt><dd>950,40 $</dd></div>
+          <div><dt data-i18n="example.received">Ответ ассистента</dt><dd class="is-wrong">792 $</dd></div>
+        </dl>
+        <p data-i18n="example.conclusion">Больше найденных фрагментов не&nbsp;гарантирует верный расчёт. Поэтому проверять нужно и&nbsp;поиск, и&nbsp;итоговый ответ.</p>
+      </div>
+      <aside class="evidence__note">
+        <h3 data-i18n="example.limitsTitle">Что важно знать о примере</h3>
+        <ul>
+          <li data-i18n="example.limit1">Документ синтетический, это не&nbsp;клиентский кейс.</li>
+          <li data-i18n="example.limit2">Сверку выполнил Kimi, а&nbsp;не&nbsp;независимый эксперт-человек.</li>
+          <li data-i18n="example.limit3">Цифры описывают только этот набор и&nbsp;не&nbsp;обещают такую&nbsp;же точность вашей системе.</li>
+        </ul>
+      </aside>
+    </div>
+    <p class="ladder__more" data-reveal><a class="link" href="evaluation.html" data-i18n="example.link">Открыть полный отчёт с источниками и сырыми результатами</a></p>
+  </section>
+
   <section class="work" id="work" aria-labelledby="work-title">
-    <p class="eyebrow" data-reveal><span class="eyebrow__n">04</span><span data-i18n="eb.work">Кейсы</span></p>
+    <p class="eyebrow" data-reveal><span class="eyebrow__n">03</span><span data-i18n="eb.work">Кейсы</span></p>
     <h2 id="work-title" class="work__title" data-reveal data-i18n="work.title">Работы</h2>
+    <p class="work__note" data-reveal data-i18n="work.note">Боты, магазины и&nbsp;сайты: как я&nbsp;проектирую и&nbsp;довожу продукт до&nbsp;запуска. Это не&nbsp;кейсы LLM-оценки.</p>
     <div class="work__body">
       <ul class="plist" id="plist" role="list"></ul>
       <div class="stage" id="stage" aria-live="polite"></div>
     </div>
   </section>
 
+  <section class="svc" id="quick" aria-labelledby="quick-title">
+    <p class="eyebrow" data-reveal><span class="eyebrow__n">04</span><span data-i18n="eb.quick">Результат</span></p>
+    <h2 id="quick-title" class="svc__title" data-reveal data-i18n="quick.title">Что останется у&nbsp;вас после проверки</h2>
+    <div class="deliverables">
+      <article data-reveal><span>01</span><h3 data-i18n="del.1">Карта ошибок</h3><p data-i18n="del.1t">Неверный факт, пропуск, выдумка, ответ не&nbsp;по&nbsp;вопросу&nbsp;— сгруппировано по&nbsp;причинам.</p></article>
+      <article data-reveal><span>02</span><h3 data-i18n="del.2">Доказательства</h3><p data-i18n="del.2t">Вопрос, ответ, найденные источники и&nbsp;ожидаемый результат. Каждый вывод можно проверить.</p></article>
+      <article data-reveal><span>03</span><h3 data-i18n="del.3">Сравнение настроек</h3><p data-i18n="del.3t">Качество поиска и&nbsp;ответов по&nbsp;типам вопросов. Видно, какая конфигурация где лучше.</p></article>
+      <article data-reveal><span>04</span><h3 data-i18n="del.4">Скорость и стоимость</h3><p data-i18n="del.4t">Задержка, ошибки запуска и&nbsp;стоимость запроса&nbsp;— в&nbsp;том объёме, который позволяют данные вашей системы.</p></article>
+    </div>
+    <div class="scope" data-reveal>
+      <div><span data-i18n="scope.label">Проверочный спринт</span><strong>80 000 ₽</strong></div>
+      <p data-i18n="scope.text">50% предоплаты. Входит подготовка набора, прогон согласованных конфигураций и&nbsp;отчёт. Срок и&nbsp;объём фиксируем до&nbsp;оплаты. Платные API и&nbsp;инфраструктура&nbsp;— отдельно, только по&nbsp;согласованию.</p>
+      <a class="btn" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="scope.cta">Обсудить мою систему</a>
+    </div>
+  </section>
 
+  <section class="svc fit" id="fit" aria-labelledby="fit-title">
+    <p class="eyebrow" data-reveal><span class="eyebrow__n">05</span><span data-i18n="eb.fit">Квалификация</span></p>
+    <h2 id="fit-title" class="svc__title" data-reveal data-i18n="fit.title">Когда это нужно</h2>
+    <div class="fit-grid">
+      <div data-reveal><h3 data-i18n="fit.1">Ассистент уже работает</h3><p data-i18n="fit.1t">RAG, чат-бот или агент отвечает клиентам либо сотрудникам, но&nbsp;его качество оценивают на&nbsp;ощущениях.</p></div>
+      <div data-reveal><h3 data-i18n="fit.2">Готовите изменения</h3><p data-i18n="fit.2t">Меняете модель, промпт или поиск и&nbsp;хотите сравнить версии на&nbsp;одних и&nbsp;тех&nbsp;же примерах до&nbsp;релиза.</p></div>
+      <div data-reveal><h3 data-i18n="fit.3">Есть жалобы, нет причин</h3><p data-i18n="fit.3t">Нужно отделить ошибки поиска от&nbsp;ошибок генерации и&nbsp;понять, что исправлять первым.</p></div>
+    </div>
+    <p class="fit-note" data-reveal><strong data-i18n="fit.noTitle">Не подойдёт:</strong> <span data-i18n="fit.no">если системы ещё нет, нет доступа к&nbsp;её ответам или нужен аудит безопасности и&nbsp;юридическое заключение. Это независимая проверка качества, а&nbsp;не&nbsp;сертификация.</span></p>
+  </section>
 
-  <!-- REVIEWS -->
   <section class="svc revs" id="reviews" aria-labelledby="rev-title">
-    <p class="eyebrow" data-reveal><span class="eyebrow__n">05</span><span data-i18n="eb.rev">Отзывы</span></p>
-    <h2 id="rev-title" class="svc__title" data-reveal data-i18n="rev.title">Что пишут клиенты</h2>
+    <p class="eyebrow" data-reveal><span class="eyebrow__n">06</span><span data-i18n="eb.rev">Отзывы</span></p>
+    <h2 id="rev-title" class="svc__title" data-reveal data-i18n="rev.title">Отзывы о&nbsp;других услугах</h2>
     <div class="revs__grid">
       <figure class="rev" data-reveal>
-        <div class="rev__head"><span class="rev__ava" aria-hidden="true">В</span><div><b data-i18n="rev.1n">Владислав</b><small data-i18n="rev.1d">16 апреля</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
+        <div class="rev__head"><span class="rev__ava" aria-hidden="true" data-i18n="rev.1a">В</span><div><b data-i18n="rev.1n">Владислав</b><small data-i18n="rev.1d">16 апреля</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
         <blockquote data-i18n="rev.1t">Степан превосходный специалист! Общался на&nbsp;доступном языке. Рассказал причину проблемы, как её избежать в&nbsp;будущем, и&nbsp;всё исправил моментально. Рекомендую обратиться к&nbsp;нему, если вы хотите получить качественный результат!</blockquote>
       </figure>
       <figure class="rev" data-reveal>
-        <div class="rev__head"><span class="rev__ava" aria-hidden="true">М</span><div><b data-i18n="rev.2n">Марина</b><small data-i18n="rev.2d">9 апреля</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
+        <div class="rev__head"><span class="rev__ava" aria-hidden="true" data-i18n="rev.2a">М</span><div><b data-i18n="rev.2n">Марина</b><small data-i18n="rev.2d">9 апреля</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
         <blockquote data-i18n="rev.2t">Отличный специалист! Очень приятный и&nbsp;вежливый молодой человек! Помог и&nbsp;решил мою проблему.</blockquote>
       </figure>
       <figure class="rev" data-reveal>
-        <div class="rev__head"><span class="rev__ava" aria-hidden="true">Т</span><div><b data-i18n="rev.3n">Тимур</b><small data-i18n="rev.3d">2 июня</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
+        <div class="rev__head"><span class="rev__ava" aria-hidden="true" data-i18n="rev.3a">Т</span><div><b data-i18n="rev.3n">Тимур</b><small data-i18n="rev.3d">2 июня</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
         <blockquote data-i18n="rev.3t">Всё отлично.</blockquote>
       </figure>
       <figure class="rev" data-reveal>
-        <div class="rev__head"><span class="rev__ava" aria-hidden="true">М</span><div><b data-i18n="rev.4n">Масхуд</b><small data-i18n="rev.4d">10 апреля</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
+        <div class="rev__head"><span class="rev__ava" aria-hidden="true" data-i18n="rev.4a">М</span><div><b data-i18n="rev.4n">Масхуд</b><small data-i18n="rev.4d">10 апреля</small></div><span class="rev__stars" aria-label="5 из 5" data-i18n-aria="rev.five">★★★★★</span></div>
         <blockquote data-i18n="rev.4t">Советую всем.</blockquote>
       </figure>
     </div>
-    <p class="revs__note" data-reveal><span data-i18n="rev.note">Отзывы оставлены на&nbsp;Авито по&nbsp;разным моим услугам. Тексты&nbsp;— без изменений, все можно проверить в&nbsp;профиле.</span> <a class="link" href="https://www.avito.ru/brands/bef6b6dd2afa4adc1995c39daeae428e" target="_blank" rel="noopener" data-i18n="rev.all">Все отзывы на&nbsp;Авито</a></p>
+    <p class="revs__note" data-reveal><span data-i18n="rev.note">Отзывы оставлены на&nbsp;Авито по&nbsp;разным моим услугам. Это не&nbsp;отзывы на&nbsp;LLM-проверки. Тексты&nbsp;— без изменений, все можно проверить в&nbsp;профиле.</span> <a class="link" href="https://www.avito.ru/brands/bef6b6dd2afa4adc1995c39daeae428e" target="_blank" rel="noopener" data-i18n="rev.all">Все отзывы на&nbsp;Авито</a></p>
   </section>
 
-  <!-- CONTACT -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title" class="visually-hidden" data-i18n="contact.title">Контакты</h2>
-    <p class="eyebrow" data-reveal><span class="eyebrow__n">06</span><span data-i18n="eb.contact">Связь</span></p>
-    <p class="contact__lead" data-reveal data-i18n="contact.lead">Напишите, отвечу в течение дня</p>
+    <p class="eyebrow" data-reveal><span class="eyebrow__n">07</span><span data-i18n="eb.contact">Связь</span></p>
+    <p class="contact__lead" data-reveal data-i18n="contact.lead">Напишите, где работает ассистент, на&nbsp;каких данных и&nbsp;что вас уже смущает. Отвечу в&nbsp;течение дня.</p>
     <a class="contact__tg" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-reveal>@n0vacode</a>
     <div class="contact__row" data-reveal>
       <button type="button" class="chip" data-copy="stepchikcrypto@gmail.com">stepchikcrypto@gmail.com</button>
@@ -285,12 +235,10 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <div class="mcta" id="mcta">
   <a class="btn" href="https://t.me/n0vacode" target="_blank" rel="noopener" data-i18n="mcta.write">Написать</a>
-  <a class="btn btn--ghost" href="tel:+79105650340" data-i18n="hero.call">Позвонить</a>
+  <a class="btn btn--ghost" href="evaluation.html" data-i18n="mcta.example">Пример</a>
 </div>
-
-<script src="script.js?v=20261027-2"></script>
+<script src="script.js?v=20261127-2"></script>
 </body>
 </html>
