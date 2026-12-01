@@ -86,7 +86,7 @@ test.describe('главная', () => {
     await expect(page.locator('#example')).toContainText('не независимый эксперт-человек');
     await page.locator('#example a[href="evaluation.html"]').click();
     await expect(page).toHaveURL(/evaluation\.html$/);
-    await expect(page.locator('h1')).toContainText('Публичный пример оценки');
+    await expect(page.locator('h1')).toContainText('Проверка качества ответов');
   });
 
   test('результат: четыре составляющих и фиксированный спринт', async ({ page }) => {
@@ -180,18 +180,19 @@ test.describe('главная', () => {
 test.describe('публичный отчёт', () => {
   test.beforeEach(async ({ page }) => { await page.goto('/evaluation.html'); });
 
-  test('фильтр показывает пять вопросов с ошибками', async ({ page }) => {
+  test('фильтры показывают ошибки и исправления судьи', async ({ page }) => {
     await expect(page.locator('.question')).toHaveCount(16);
     await page.locator('[data-filter="errors"]').click();
     await expect(page.locator('.question:visible')).toHaveCount(5);
     await expect(page.locator('[data-filter="errors"]')).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('[data-filter="calculation"]').click();
-    await expect(page.locator('.question:visible')).toHaveCount(2);
+    await page.locator('[data-filter="corrections"]').click();
+    await expect(page.locator('.question:visible')).toHaveCount(4);
   });
 
-  test('источники раскрываются, есть сырой JSON и возврат на главную', async ({ page }) => {
-    await page.locator('.sources summary').first().click();
-    await expect(page.locator('.sources').first()).toHaveAttribute('open', '');
+  test('источники раскрываются внутри вопроса, есть сырой JSON и возврат на главную', async ({ page }) => {
+    await page.locator('#q01 > summary').click();
+    await page.locator('#q01 .sources summary').first().click();
+    await expect(page.locator('#q01 .sources').first()).toHaveAttribute('open', '');
     await expect(page.locator('a[href="evaluation-results.json"]')).toHaveCount(1);
     await page.locator('.brand[href="index.html"]').click();
     await expect(page).toHaveURL(/index\.html$/);

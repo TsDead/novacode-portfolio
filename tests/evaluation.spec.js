@@ -1,0 +1,21 @@
+const { test, expect } = require('@playwright/test');
+
+test('отчёт начинается с понятного вывода и содержит все вопросы', async ({ page }) => {
+  await page.goto('/evaluation.html');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Проверка качества ответов');
+  await expect(page.locator('#main-result')).toContainText('Больше найденных фрагментов');
+  await expect(page.locator('.question')).toHaveCount(16);
+  await expect(page.locator('.example')).toHaveCount(3);
+  await expect(page.locator('.review-list li')).toHaveCount(5);
+});
+
+test('фильтры и переход из примера раскрывают нужные доказательства', async ({ page }) => {
+  await page.goto('/evaluation.html');
+  await page.getByRole('button', { name: /С ошибками/ }).click();
+  await expect(page.locator('.question:visible')).toHaveCount(5);
+  await expect(page.locator('#result-count')).toHaveText('Показано: 5');
+  await page.locator('[data-open-question="q08"]').click();
+  await expect(page.locator('#q08')).toHaveAttribute('open', '');
+  await expect(page.locator('#q08 .model-answer').nth(1)).toContainText('792');
+  await expect(page.locator('.question:visible')).toHaveCount(16);
+});
