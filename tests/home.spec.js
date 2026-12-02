@@ -86,7 +86,7 @@ test.describe('главная', () => {
     await expect(page.locator('#example')).toContainText('не независимый эксперт-человек');
     await page.locator('#example a[href="evaluation.html"]').click();
     await expect(page).toHaveURL(/evaluation\.html$/);
-    await expect(page.locator('h1')).toContainText('Проверка качества ответов');
+    await expect(page.locator('h1')).toContainText('Проверка AI-ассистента перед релизом');
   });
 
   test('результат: четыре составляющих и фиксированный спринт', async ({ page }) => {

@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test');
 
 test('отчёт начинается с понятного вывода и содержит все вопросы', async ({ page }) => {
   await page.goto('/evaluation.html');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Проверка качества ответов');
-  await expect(page.locator('#main-result')).toContainText('Больше найденных фрагментов');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Проверка AI-ассистента перед релизом');
+  await expect(page.locator('#main-result')).toContainText('таблица ошибок и приоритеты исправлений');
   await expect(page.locator('.question')).toHaveCount(16);
   await expect(page.locator('.example')).toHaveCount(3);
   await expect(page.locator('.review-list li')).toHaveCount(5);
