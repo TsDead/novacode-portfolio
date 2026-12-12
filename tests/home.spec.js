@@ -128,9 +128,19 @@ test.describe('главная', () => {
     await expect(page.locator('.nav a[href="ai.html"]')).toHaveCount(0);
   });
 
-  test('блок отзывов: четыре отзыва и ссылка на профиль Авито', async ({ page }) => {
+  test('блок отзывов: четыре скриншота и ссылка на профиль Авито', async ({ page }) => {
     await expect(page.locator('#reviews .rev')).toHaveCount(4);
     await expect(page.locator('#reviews')).toContainText('Отзывы на Авито');
+    await expect(page.locator('#reviews')).toContainText('другим услугам');
+    await page.locator('#reviews').scrollIntoViewIfNeeded();
+    const images = page.locator('#reviews .rev__shot');
+    await expect(images).toHaveCount(4);
+    for (const name of ['vladislav', 'marina', 'timur', 'maskhud']) {
+      const image = images.nth(['vladislav', 'marina', 'timur', 'maskhud'].indexOf(name));
+      await expect(image).toHaveAttribute('src', `img/reviews/${name}.webp`);
+      await expect(image).toHaveAttribute('alt', /5 из 5/);
+      expect(await image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
     await expect(page.locator('#reviews a[href="https://www.avito.ru/brands/bef6b6dd2afa4adc1995c39daeae428e"]')).toHaveCount(1);
   });
 

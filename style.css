@@ -597,16 +597,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 400; pointer-even
 .revbadge small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--ink-soft); }
 .revs__grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .rev { margin: 0; background: var(--raised); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
-.rev:first-child { grid-row: span 2; }
-.rev__head { display: flex; align-items: center; gap: 12px; }
-.rev__head b { display: block; font-size: 16px; }
-.rev__head small { display: block; font-size: 13px; color: var(--ink-soft); }
-.rev__ava { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--raised-2); color: var(--gold); display: grid; place-items: center; font: 700 16px/1 var(--display); }
-.rev__stars { margin-left: auto; color: var(--gold); letter-spacing: 1px; white-space: nowrap; }
-.rev blockquote { margin: 16px 0 0; font-size: 17px; line-height: 1.5; }
-.rev:first-child blockquote { font-size: clamp(18px, 1.7vw, 22px); }
+.rev--shot { padding: 12px; display: flex; align-items: center; }
+.rev--shot a { display: block; width: 100%; }
+.rev__shot { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .revs__note { margin-top: 22px; font-size: 14px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
-@media (max-width: 880px) { .revs__grid { grid-template-columns: 1fr; } .rev:first-child { grid-row: auto; } }
+@media (max-width: 880px) { .revs__grid { grid-template-columns: 1fr; } }
 
 /* LLM evaluation */
 .hero--evaluation { gap: clamp(28px, 4vw, 56px); }
