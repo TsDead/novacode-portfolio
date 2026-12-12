@@ -60,23 +60,26 @@ for (const path of ['index.html', 'ai.html']) {
 test.describe('главная', () => {
   test.beforeEach(async ({ page }) => { await presetLang(page); await openHome(page); });
 
-  test('первый экран: LLM-оценка, пример, Telegram и честная пометка об отзывах', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('ошибается ваш ИИ-ассистент');
+  test('первый экран: LLM-оценка, пример, Telegram и отзывы на Авито', async ({ page }) => {
+    await expect(page.locator('h1')).toContainText('Степан Бедин');
     await expect(page.locator('.hero__actions a.btn').first()).toHaveAttribute('href', 'evaluation.html');
-    await expect(page.locator('.hero__actions a[href="https://t.me/n0vacode"]')).toHaveCount(1);
-    await expect(page.locator('.audit-card')).toContainText('81,25%');
-    await expect(page.locator('.audit-card')).toContainText('32 ответа');
-    await expect(page.locator('.revbadge')).toContainText('не об LLM-проверках');
+    await expect(page.locator('.hero__actions a[href^="https://max.ru/u/"]')).toHaveCount(1);
+    const portrait = page.locator('.hero__portrait img[src="img/stepan-bedin.webp"]');
+    await expect(portrait).toBeVisible();
+    expect(await portrait.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.revbadge')).toContainText('Авито');
     await page.locator('.revbadge').click();
     await expect(page.locator('#reviews')).toBeInViewport();
   });
 
-  test('процесс: четыре шага, объём, предоплата и цена', async ({ page }) => {
-    const steps = page.locator('.ladder li');
-    await expect(steps).toHaveCount(4);
-    await expect(steps.first()).toContainText('50% предоплаты');
-    await expect(steps.nth(1)).toContainText('100–200');
-    await expect(steps.last()).toContainText('80 000 ₽');
+  test('проверка LLM: четыре области и ручная сверка', async ({ page }) => {
+    const areas = page.locator('#services .deliverables article');
+    await expect(areas).toHaveCount(4);
+    await expect(areas.first()).toContainText('Качество ответов');
+    await expect(areas.nth(1)).toContainText('Источники и роли');
+    await expect(areas.nth(2)).toContainText('100–200');
+    await expect(areas.last()).toContainText('Скорость, стоимость и надёжность');
+    await expect(page.locator('#services')).toContainText('LLM-судья калибруется');
     await expect(page.locator('#services')).not.toContainText('бесплатно');
   });
 
@@ -127,7 +130,7 @@ test.describe('главная', () => {
 
   test('блок отзывов: четыре отзыва и ссылка на профиль Авито', async ({ page }) => {
     await expect(page.locator('#reviews .rev')).toHaveCount(4);
-    await expect(page.locator('#reviews')).toContainText('Это не отзывы на LLM-проверки');
+    await expect(page.locator('#reviews')).toContainText('Отзывы на Авито');
     await expect(page.locator('#reviews a[href="https://www.avito.ru/brands/bef6b6dd2afa4adc1995c39daeae428e"]')).toHaveCount(1);
   });
 
@@ -171,7 +174,7 @@ test.describe('главная', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await expect(page.locator('.hero__line .caret')).toHaveCount(0);
-    await expect(page.locator('.hero__line')).toContainText('100–200');
+    await expect(page.locator('.hero__line')).toContainText('Независимая проверка качества AI-систем');
     const hidden = await page.locator('[data-reveal]').evaluateAll(els => els.filter(el => getComputedStyle(el).opacity !== '1').length);
     expect(hidden).toBe(0);
   });
