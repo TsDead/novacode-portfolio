@@ -22,10 +22,10 @@
   "url": "https://new-coder.ru/evaluation.html",
   "inLanguage": "ru-RU",
   "datePublished": "2026-11-27",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-14",
   "isAccessibleForFree": true,
-  "author": { "@type": "Person", "name": "Степан Бедин", "url": "https://new-coder.ru/" },
-  "publisher": { "@type": "Organization", "name": "NOVACODE", "url": "https://new-coder.ru/", "logo": { "@type": "ImageObject", "url": "https://new-coder.ru/icons/favicon-512.png" } },
+  "author": { "@id": "https://new-coder.ru/#stepan-bedin" },
+  "publisher": { "@id": "https://new-coder.ru/#novacode", "logo": { "@type": "ImageObject", "url": "https://new-coder.ru/icons/favicon-512.png" } },
   "about": ["оценка качества LLM", "RAG evaluation", "проверка ИИ-ассистента"],
   "mainEntityOfPage": "https://new-coder.ru/evaluation.html"
 }
@@ -300,4 +300,15 @@
 <footer class="shell">Сформировано 02.12.2026 19:06 · <a href="evaluation-results.json">Сырые результаты JSON</a> · Общее время прогона: 23.235 с</footer>
 <script>
 const buttons=[...document.querySelectorAll('[data-filter]')];const questions=[...document.querySelectorAll('.question')];const empty=document.querySelector('#empty');const count=document.querySelector('#result-count');function apply(filter){let visible=0;for(const q of questions){const show=filter==='all'||(filter==='errors'&&q.dataset.error==='true')||(filter==='corrections'&&q.dataset.correction==='true');q.hidden=!show;if(show)visible++}empty.hidden=visible!==0;count.textContent=`Показано: ${visible}`}for(const button of buttons){button.addEventListener('click',()=>{for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));apply(button.dataset.filter)})}for(const link of document.querySelectorAll('[data-open-question]')){link.addEventListener('click',()=>{for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));apply('all');const target=document.getElementById(link.dataset.openQuestion);target.open=true})}if(location.hash){const target=document.querySelector(location.hash);if(target?.classList.contains('question'))target.open=true}
-</script></body></html>
+</script>
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j=0;j<document.scripts.length;j++) { if (document.scripts[j].src===r) { return; } }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115089328','ym');
+  ym(115089328, 'init', {clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115089328" style="position:absolute;left:-9999px" alt=""></div></noscript>
+</body></html>

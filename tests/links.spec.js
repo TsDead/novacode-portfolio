@@ -77,14 +77,15 @@ test('robots.txt разрешает индексацию и указывает �
   expect(read('CNAME').trim()).toBe('new-coder.ru');
 });
 
-test('на сайте нет форм и сторонних скриптов, шрифтов и счётчиков', () => {
+test('на сайте нет форм и лишних сторонних скриптов, шрифтов и счётчиков', () => {
   const bad = [];
+  const metricaScript = 'https://mc.yandex.ru/metrika/tag.js?id=115089328';
   for (const page of PAGES) {
     const html = read(page);
     if (/<form[\s>]/i.test(html)) bad.push(`${page}: <form>`);
     if (/formspree/i.test(html)) bad.push(`${page}: formspree`);
     for (const m of html.matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:\/\/[^"]+)"/g)) {
-      if (!m[1].startsWith('https://new-coder.ru/')) bad.push(`${page}: ${m[1]}`);   // canonical на свой домен — не сторонний
+      if (!m[1].startsWith('https://new-coder.ru/') && m[1] !== metricaScript) bad.push(`${page}: ${m[1]}`);
     }
   }
   expect(bad).toEqual([]);
@@ -101,4 +102,33 @@ test('стили и скрипт подключены с номером верс
     versions.add(css[1]); versions.add(js[1]);
   }
   expect([...versions], 'версии должны совпадать').toHaveLength(1);
+});
+
+test('Яндекс Метрика: только главная и отчёт, без Вебвизора', () => {
+  for (const page of PAGES) {
+    const html = read(page);
+    const inits = html.match(/ym\(115089328, 'init'/g) || [];
+    if (['index.html', 'evaluation.html'].includes(page)) {
+      expect(inits, `${page}: один init Метрики`).toHaveLength(1);
+      expect(html).toContain('webvisor:false');
+      expect(html).toContain('https://mc.yandex.ru/watch/115089328');
+    } else {
+      expect(inits, `${page}: Метрики быть не должно`).toHaveLength(0);
+    }
+  }
+});
+
+test('разметка Person связана с NOVACODE и автором отчёта', () => {
+  const schemas = [...read('index.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const person = schemas.find(s => s['@type'] === 'Person');
+  const organization = schemas.find(s => s['@type'] === 'Organization');
+  expect(person['@id']).toBe('https://new-coder.ru/#stepan-bedin');
+  expect(person.name).toBe('Степан Бедин');
+  expect(person.alternateName).toBe('Бедин Степан');
+  expect(person.jobTitle).toBe('Предприниматель и разработчик');
+  expect(person.worksFor['@id']).toBe('https://new-coder.ru/#novacode');
+  expect(organization.founder['@id']).toBe(person['@id']);
+  const article = JSON.parse(read('evaluation.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  expect(article.author['@id']).toBe(person['@id']);
+  expect(article.publisher['@id']).toBe('https://new-coder.ru/#novacode');
 });

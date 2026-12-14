@@ -139,7 +139,8 @@ test.describe('главная', () => {
       const image = images.nth(['vladislav', 'marina', 'timur', 'maskhud'].indexOf(name));
       await expect(image).toHaveAttribute('src', `img/reviews/${name}.webp`);
       await expect(image).toHaveAttribute('alt', /5 из 5/);
-      expect(await image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
     }
     await expect(page.locator('#reviews a[href="https://www.avito.ru/brands/bef6b6dd2afa4adc1995c39daeae428e"]')).toHaveCount(1);
   });
