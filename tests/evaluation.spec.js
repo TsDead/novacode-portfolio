@@ -9,6 +9,12 @@ test('отчёт начинается с понятного вывода и со
   await expect(page.locator('.review-list li')).toHaveCount(5);
 });
 
+test('CTA отчёта отправляет цель contact_telegram', async ({ page }) => {
+  await page.goto('/evaluation.html');
+  await page.locator('.cta a[href="https://t.me/n0vacode"]').click();
+  expect(await page.evaluate(() => window.ym.a.some(args => args[0] === 115089328 && args[1] === 'reachGoal' && args[2] === 'contact_telegram'))).toBe(true);
+});
+
 test('фильтры и переход из примера раскрывают нужные доказательства', async ({ page }) => {
   await page.goto('/evaluation.html');
   await page.getByRole('button', { name: /С ошибками/ }).click();

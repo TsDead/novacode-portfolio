@@ -301,6 +301,7 @@
 <script>
 const buttons=[...document.querySelectorAll('[data-filter]')];const questions=[...document.querySelectorAll('.question')];const empty=document.querySelector('#empty');const count=document.querySelector('#result-count');function apply(filter){let visible=0;for(const q of questions){const show=filter==='all'||(filter==='errors'&&q.dataset.error==='true')||(filter==='corrections'&&q.dataset.correction==='true');q.hidden=!show;if(show)visible++}empty.hidden=visible!==0;count.textContent=`Показано: ${visible}`}for(const button of buttons){button.addEventListener('click',()=>{for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));apply(button.dataset.filter)})}for(const link of document.querySelectorAll('[data-open-question]')){link.addEventListener('click',()=>{for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));apply('all');const target=document.getElementById(link.dataset.openQuestion);target.open=true})}if(location.hash){const target=document.querySelector(location.hash);if(target?.classList.contains('question'))target.open=true}
 </script>
+<script src="analytics.js?v=20261215-1"></script>
 <script type="text/javascript">
   (function(m,e,t,r,i,k,a){
     m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};

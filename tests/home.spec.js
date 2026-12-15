@@ -145,6 +145,13 @@ test.describe('главная', () => {
     await expect(page.locator('#reviews a[href="https://www.avito.ru/brands/bef6b6dd2afa4adc1995c39daeae428e"]')).toHaveCount(1);
   });
 
+  test('цели Метрики: клики MAX и Telegram отправляют события', async ({ page }) => {
+    await page.locator('.hero__actions a[href^="https://max.ru/u/"]').click();
+    expect(await page.evaluate(() => window.ym.a.some(args => args[0] === 115089328 && args[1] === 'reachGoal' && args[2] === 'contact_max'))).toBe(true);
+    await page.locator('.scope a[href="https://t.me/n0vacode"]').click();
+    expect(await page.evaluate(() => window.ym.a.some(args => args[0] === 115089328 && args[1] === 'reachGoal' && args[2] === 'contact_telegram'))).toBe(true);
+  });
+
   test('ссылка «Для работодателей» в подвале ведёт на ai.html', async ({ page }) => {
     await expect(page.locator('.aiteaser')).toHaveCount(0);
     await page.locator('.foot a[href="ai.html"]').click();
