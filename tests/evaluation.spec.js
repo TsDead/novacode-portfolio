@@ -9,6 +9,32 @@ test('отчёт начинается с понятного вывода и со
   await expect(page.locator('.review-list li')).toHaveCount(5);
 });
 
+test('слайды ошибок переключаются кнопками и клавиатурой', async ({ page }) => {
+  await page.goto('/evaluation.html');
+  const slides = page.locator('.example[data-slide]');
+  await expect(slides).toHaveCount(3);
+  await expect(slides.nth(0)).toBeVisible();
+  await expect(slides.nth(1)).toBeHidden();
+  await page.locator('[data-next]').click();
+  await expect(slides.nth(1)).toBeVisible();
+  await expect(page.locator('.carousel-count')).toHaveText('02 / 03');
+  await page.locator('.examples').press('ArrowRight');
+  await expect(slides.nth(2)).toBeVisible();
+  await expect(page.locator('.carousel-count')).toHaveText('03 / 03');
+  await page.locator('[data-prev]').click();
+  await expect(slides.nth(1)).toBeVisible();
+});
+
+test('prefers-reduced-motion показывает контент без анимации', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/evaluation.html');
+  const reveals = page.locator('.reveal');
+  expect(await reveals.count()).toBeGreaterThan(0);
+  for (let i = 0; i < await reveals.count(); i++) {
+    await expect(reveals.nth(i)).toBeVisible();
+  }
+});
+
 test('CTA отчёта отправляет цель contact_telegram', async ({ page }) => {
   await page.goto('/evaluation.html');
   await page.locator('.cta a[href="https://t.me/n0vacode"]').click();
