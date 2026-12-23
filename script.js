@@ -14,7 +14,7 @@
   /* ---------------- texts ---------------- */
   const EN = {
     'meta.title': 'NOVACODE — independent control of AI implementation purchase and acceptance',
-    'meta.desc': 'NOVACODE is the buyer’s independent technical representative: proposal and spec review, acceptance on real scenarios, control of data, quality and running costs.',
+    'meta.desc': 'NOVACODE is the buyer’s independent technical representative: proposal and spec review, acceptance on real scenarios, control of data, quality and running costs. Stepan Bedin, entrepreneur and developer.',
     'ai.meta.title': 'Stepan Bedin — AI / LLM Engineer · NOVACODE',
     'ai.meta.desc': 'Stepan Bedin, AI / LLM engineer: autonomous agents, RAG over vector databases, MCP servers, evaluation and observability. Projects with code and live demos.',
     skip: 'Skip to content', navLabel: 'Sections', langLabel: 'Site language', 'mark.home': 'NOVACODE, back to top',
