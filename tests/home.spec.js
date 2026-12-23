@@ -60,10 +60,10 @@ for (const path of ['index.html', 'ai.html']) {
 test.describe('главная', () => {
   test.beforeEach(async ({ page }) => { await presetLang(page); await openHome(page); });
 
-  test('первый экран: LLM-оценка, пример, Telegram и отзывы на Авито', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('Степан Бедин');
-    await expect(page.locator('.hero__actions a.btn').first()).toHaveAttribute('href', 'evaluation.html');
-    await expect(page.locator('.hero__actions a[href^="https://max.ru/u/"]')).toHaveCount(1);
+  test('первый экран: оффер агентства, MAX и отзывы на Авито', async ({ page }) => {
+    await expect(page.locator('h1')).toContainText('Покупаете AI-внедрение');
+    await expect(page.locator('.hero__actions a.btn').first()).toHaveAttribute('href', /^https:\/\/max\.ru\/u\//);
+    await expect(page.locator('.hero__actions a[href="#services"]')).toHaveCount(1);
     const portrait = page.locator('.hero__portrait img[src="img/stepan-bedin.webp"]');
     await expect(portrait).toBeVisible();
     expect(await portrait.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -72,15 +72,26 @@ test.describe('главная', () => {
     await expect(page.locator('#reviews')).toBeInViewport();
   });
 
-  test('проверка LLM: четыре области и ручная сверка', async ({ page }) => {
-    const areas = page.locator('#services .deliverables article');
-    await expect(areas).toHaveCount(4);
-    await expect(areas.first()).toContainText('Качество ответов');
-    await expect(areas.nth(1)).toContainText('Источники и роли');
-    await expect(areas.nth(2)).toContainText('100–200');
-    await expect(areas.last()).toContainText('Скорость, стоимость и надёжность');
-    await expect(page.locator('#services')).toContainText('LLM-судья калибруется');
-    await expect(page.locator('#services')).not.toContainText('бесплатно');
+  test('флагман: представитель заказчика, три этапа и первый шаг', async ({ page }) => {
+    await expect(page.locator('#flagship h2')).toContainText('Независимый технический представитель');
+    await expect(page.locator('#flagship .deliverables article')).toHaveCount(3);
+    await expect(page.locator('#flagship')).toContainText('100–200');
+    await expect(page.locator('#flagship .scope a.btn')).toHaveAttribute('href', /^https:\/\/max\.ru\/u\//);
+    await expect(page.locator('#flagship a[href="https://t.me/n0vacode"]')).toHaveCount(1);
+  });
+
+  test('услуги: семь карточек с изображениями и CTA', async ({ page }) => {
+    const cards = page.locator('#services .card');
+    await expect(cards).toHaveCount(7);
+    await expect(page.locator('#services .card__flag')).toHaveCount(1);
+    for (const i of [0, 1, 2, 3, 4, 5, 6]) {
+      const img = cards.nth(i).locator('.card__img');
+      await expect(img).toHaveAttribute('src', /^img\/.+\.webp$/);
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+      await expect(cards.nth(i).locator('a.link')).toHaveAttribute('href', /^https:\/\/max\.ru\/u\//);
+    }
+    await expect(page.locator('#services')).toContainText('Серверы не продаю');
   });
 
   test('публичный пример: реальная ошибка, ограничения и ссылка на отчёт', async ({ page }) => {
@@ -92,17 +103,10 @@ test.describe('главная', () => {
     await expect(page.locator('h1')).toContainText('Проверка AI-ассистента перед релизом');
   });
 
-  test('результат: четыре составляющих и фиксированный спринт', async ({ page }) => {
-    await expect(page.locator('#quick .deliverables article')).toHaveCount(4);
-    await expect(page.locator('#quick .scope')).toContainText('80 000 ₽');
-    await expect(page.locator('#quick .scope')).toContainText('50% предоплаты');
-    await expect(page.locator('#quick .scope a.btn')).toHaveAttribute('href', 'https://t.me/n0vacode');
-  });
-
   test('кейсы: шесть работ, изображения и раскрытие подробностей', async ({ page }) => {
     const names = await page.locator('.pitem__name').allTextContents();
-    expect(names).toEqual(['YFB Store', 'BarBot', 'Кумиры Северной Пальмиры', 'Ремонт квартир', 'AI-генератор карточек', 'Duallix']);
-    await expect(page.locator('#work')).toContainText('Это не кейсы LLM-оценки');
+    expect(names).toEqual(['YFB Store', 'BarBot', 'Кумиры Северной Пальмиры', 'Ремонт квартир', 'Duallix']);
+    await expect(page.locator('#work')).toContainText('Это не кейсы контроля внедрений');
     await expect(page.locator('.pfilter')).toHaveCount(0);
     await expect(page.locator('#work .tags')).toHaveCount(0);
     await page.locator('.pitem__btn', { hasText: 'Ремонт квартир' }).click();
@@ -113,14 +117,20 @@ test.describe('главная', () => {
     await expect(page.locator('.stage .details')).toHaveClass(/is-open/);
   });
 
-  test('квалификация отделяет оценку качества от аудита безопасности', async ({ page }) => {
-    await expect(page.locator('#fit .fit-grid > div')).toHaveCount(3);
-    await expect(page.locator('#fit')).toContainText('не сертификация');
-    await expect(page.locator('#fit')).toContainText('аудит безопасности');
+  test('процесс: четыре шага от задачи до решения', async ({ page }) => {
+    await expect(page.locator('#process .ladder li')).toHaveCount(4);
+    await expect(page.locator('#process')).toContainText('останавливаете проект');
+  });
+
+  test('FAQ: шесть вопросов, без бесплатного пилота и аудита безопасности', async ({ page }) => {
+    await expect(page.locator('#faq .fit-grid > div')).toHaveCount(6);
+    await expect(page.locator('#faq')).toContainText('не получаю процент от подрядчиков');
+    await expect(page.locator('#faq')).toContainText('не сертификация');
+    await expect(page.locator('#faq')).toContainText('бесплатный пилот');
   });
 
   test('пункты меню ведут к своим разделам', async ({ page, isMobile }) => {
-    for (const [href, id] of [['#services', 'services'], ['#example', 'example'], ['#work', 'work'], ['#quick', 'quick'], ['#contact', 'contact']]) {
+    for (const [href, id] of [['#services', 'services'], ['#example', 'example'], ['#work', 'work'], ['#process', 'process'], ['#contact', 'contact']]) {
       if (isMobile) await page.locator('#burger').click();
       await page.locator(`.nav a[href="${href}"]`).click();
       await expect(page.locator('#' + id)).toBeInViewport();
@@ -148,7 +158,7 @@ test.describe('главная', () => {
   test('цели Метрики: клики MAX и Telegram отправляют события', async ({ page }) => {
     await page.locator('.hero__actions a[href^="https://max.ru/u/"]').click();
     expect(await page.evaluate(() => window.ym.a.some(args => args[0] === 115089328 && args[1] === 'reachGoal' && args[2] === 'contact_max'))).toBe(true);
-    await page.locator('.scope a[href="https://t.me/n0vacode"]').click();
+    await page.locator('#flagship a[href="https://t.me/n0vacode"]').click();
     expect(await page.evaluate(() => window.ym.a.some(args => args[0] === 115089328 && args[1] === 'reachGoal' && args[2] === 'contact_telegram'))).toBe(true);
   });
 
@@ -168,12 +178,12 @@ test.describe('главная', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('stepchikcrypto@gmail.com');
   });
 
-  test('на телефоне закреплены Telegram и ссылка на пример', async ({ page, isMobile }) => {
+  test('на телефоне закреплены MAX и ссылка на услуги', async ({ page, isMobile }) => {
     const bar = page.locator('#mcta');
     if (!isMobile) { await expect(bar).toBeHidden(); return; }
     await expect(bar).toBeVisible();
-    await expect(bar.locator('a[href="https://t.me/n0vacode"]')).toBeVisible();
-    await expect(bar.locator('a[href="evaluation.html"]')).toBeVisible();
+    await expect(bar.locator('a[href^="https://max.ru/u/"]')).toBeVisible();
+    await expect(bar.locator('a[href="#services"]')).toBeVisible();
   });
 
   test('ссылки в подвале: политика конфиденциальности', async ({ page }) => {
@@ -192,7 +202,7 @@ test.describe('главная', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await expect(page.locator('.hero__line .caret')).toHaveCount(0);
-    await expect(page.locator('.hero__line')).toContainText('Независимая проверка качества AI-систем');
+    await expect(page.locator('.hero__line')).toContainText('Независимый технический представитель заказчика');
     const hidden = await page.locator('[data-reveal]').evaluateAll(els => els.filter(el => getComputedStyle(el).opacity !== '1').length);
     expect(hidden).toBe(0);
   });

@@ -13,32 +13,41 @@
 
   /* ---------------- texts ---------------- */
   const EN = {
-    'meta.title': 'NOVACODE — independent LLM system quality evaluation',
-    'meta.desc': 'I evaluate your AI assistant on 100–200 real examples: errors, sources, latency and cost. Evidence tables and fix priorities. 80,000 ₽, 50% upfront.',
+    'meta.title': 'NOVACODE — independent control of AI implementation purchase and acceptance',
+    'meta.desc': 'NOVACODE is the buyer’s independent technical representative: proposal and spec review, acceptance on real scenarios, control of data, quality and running costs.',
     'ai.meta.title': 'Stepan Bedin — AI / LLM Engineer · NOVACODE',
     'ai.meta.desc': 'Stepan Bedin, AI / LLM engineer: autonomous agents, RAG over vector databases, MCP servers, evaluation and observability. Projects with code and live demos.',
     skip: 'Skip to content', navLabel: 'Sections', langLabel: 'Site language', 'mark.home': 'NOVACODE, back to top',
-    'nav.work': 'Cases', 'nav.example': 'Example', 'nav.game': 'Game', 'nav.price': 'Prices', 'nav.nfc': 'NFC tags', 'nav.contact': 'Contact', 'nav.services': 'Services & prices', 'nav.ai': 'AI engineer', 'nav.projects': 'Projects', 'nav.biz': 'For business',
-    'h.role': 'NOVACODE · entrepreneur and developer', 'h.name': 'Stepan Bedin', 'h.line': 'Independent AI system quality evaluation. See where your assistant gets it wrong, which scenarios got worse and what to fix first.', 'h.services': 'Services & prices', 'h.f1': '7 open-source AI projects', 'h.f2': '+35% profit for YFB Store', 'h.f3': '100–200 examples per evaluation',
-    'eb.svc': 'Services & prices', 'eb.work': 'Cases', 'eb.fit': 'Fit', 'eb.example': 'Evidence', 'eb.contact': 'Contact', 'eb.ai': 'Projects',
+    'nav.work': 'Cases', 'nav.example': 'Example', 'nav.game': 'Game', 'nav.price': 'Prices', 'nav.nfc': 'NFC tags', 'nav.contact': 'Contact', 'nav.services': 'Services', 'nav.process': 'How we work', 'nav.ai': 'AI engineer', 'nav.projects': 'Projects', 'nav.biz': 'For business',
+    'h.role': 'NOVACODE · independent AI implementation control', 'h.name': 'Buying an AI implementation?', 'h.line': 'An independent technical representative on the buyer’s side: I review proposals and specs, test the result on real scenarios and control data, quality and costs — before you pay.', 'h.services': 'Services & prices', 'h.f1': '7 open-source AI projects', 'h.f2': 'public RAG evaluation report', 'h.f3': '100–200 real examples per evaluation',
+    'eb.svc': 'Services', 'eb.work': 'Cases', 'eb.fit': 'Fit', 'eb.example': 'Evidence', 'eb.contact': 'Contact', 'eb.ai': 'Projects', 'eb.flag': 'Flagship', 'eb.proc': 'How we work',
     'svc.botE': 'Example: BarBot', 'svc.shopE': 'Example: YFB Store', 'svc.webE': 'Example: hologram exhibition',
     'ai.stack': 'What I work with', 'ai.stackNote': '7 projects with code on GitHub, 2 with a live demo',
-    'svc.title': 'What I do',
+    'svc.title': 'Seven services for the implementation buyer',
+    'svc.lead': 'Pick one or assemble the full cycle: from purchase to monthly control. Each ends with a verifiable result.',
+    'svc.whoL': 'For whom.', 'svc.whatL': 'Includes.', 'svc.outL': 'Result.', 'svc.cta': 'Discuss the task', 'svc.flag': 'flagship',
+    'svc1.name': 'Independent technical representative', 'svc1.who': 'For those buying an implementation from an integrator who do not want to dig into the technology themselves.', 'svc1.what': 'Proposal and spec review, acceptance criteria, stage control and independent verification of the result before payment.', 'svc1.out': 'You pay only for a verified result.',
+    'svc2.name': 'Help buying an AI implementation', 'svc2.who': 'For those choosing a contractor or comparing several proposals.', 'svc2.what': 'I break down the task, proposals and estimates, ask contractors the technical questions and fix acceptance and payment criteria.', 'svc2.out': 'A clear spec and agreements that can be verified.',
+    'svc3.name': 'Independent acceptance after implementation', 'svc3.who': 'For those whose system is ready and whose contractor asks them to accept the work.', 'svc3.what': 'Testing on 100–200 real scenarios: answers, sources, compliance with the proposal and spec.', 'svc3.out': 'An acceptance report: what works, what does not and what must be finished.',
+    'svc4.name': 'Rescuing a failed AI project', 'svc4.who': 'For those whose bot or agent is live but does not work as promised.', 'svc4.what': 'I find where it is broken: retrieval, prompt, data or integrations. A recovery plan or an honest shutdown.', 'svc4.out': 'You know whether to fix or close it — and what that costs.',
+    'svc5.name': 'Monthly cost and risk control', 'svc5.who': 'For those whose AI system is live and spends budget every month.', 'svc5.what': 'I watch tokens, models, answer quality, access rights and request costs.', 'svc5.out': 'A regular report: where you overpay and where quality has slipped.',
+    'svc6.name': 'AI policy and staff training', 'svc6.who': 'For teams whose staff already use AI tools without rules.', 'svc6.what': 'Data-handling rules, a list of approved services, templates, instructions and team training.', 'svc6.out': 'Staff use AI without leaking data.',
+    'svc7.name': 'Private AI infrastructure', 'svc7.who': 'For those who cannot send data to external services.', 'svc7.what': 'Selection and setup: a Russian cloud or rented server, a local model, RAG and access control.', 'svc7.out': 'AI runs inside your perimeter under your control.',
     'svc.bot': 'Booking & request bot', 'svc.botT': 'Clients book and send requests themselves; you get everything in Telegram and a spreadsheet.', 'svc.botP': 'from 3,500 ₽', 'svc.botD': '1–3 days', 'svc.botA': 'Discuss on Telegram',
     'svc.shop': 'Shop inside Telegram', 'svc.shopT': 'Catalog, cart and delivery right in Telegram. Products are pulled from your channel.', 'svc.shopP': 'from 15,000 ₽', 'svc.shopD': 'from 1 week', 'svc.shopA': 'Discuss on Telegram',
     'svc.web': 'Website or landing page', 'svc.webT': 'A page with your services, prices and a contact button. More complex, with a calculator and two languages, from 10,000 ₽.', 'svc.webP': 'from 5,000 ₽', 'svc.webD': '3–5 days', 'svc.webA': 'Discuss on Telegram',
     'svc.ai': 'AI for your business', 'svc.aiT': 'I find where your business loses leads, money and time, and fix it with AI: 24/7 replies to customers, documents in minutes, an evening summary for the owner. It starts with a free audit and a pilot measured before and after.', 'svc.aiP': 'from 30,000 ₽', 'svc.aiD': 'audit is free', 'svc.aiA': 'More about AI implementation',
     'svc.nfc': 'NFC tags for reviews', 'svc.nfcT': 'A customer taps their phone on the tag and leaves a review on Yandex Maps right away.', 'svc.nfcP': 'from 1,990 ₽', 'svc.nfcD': 'one-time', 'svc.nfcA': 'More about the tags',
-    'svc.more': 'Also: a custom bot with payments, spreadsheets and CRM, from 15,000 ₽. AI product-card generator for Wildberries and Ozon, 15,000 ₽.',
+    'svc.more': 'I do not sell servers and take no cut from integrators: private infrastructure is chosen for the task and the budget, the decision stays with you.',
     'ait.aria': 'For employers', 'ait.eyebrow': 'For employers', 'ait.title': 'Looking for an AI / LLM engineer?', 'ait.text': 'Agents, RAG, MCP servers, evaluation: 7 projects with code and live demos.',
     'ai.projects': 'See the projects', 'ai.title': 'AI projects', 'foot.biz': 'Stepan Bedin · self-employed, Ryazan',
     'g.title': 'What are you interested in?', 'g.ai': 'AI agents & LLM', 'g.aiT': 'hiring an AI / LLM engineer', 'g.bots': 'Telegram bots & shops', 'g.botsT': 'bookings, requests, a shop in Telegram', 'g.web': 'Websites & landing pages', 'g.webT': 'landing page, company or event site', 'g.nfc': 'NFC tags', 'g.nfcT': 'Yandex Maps reviews in one tap', 'g.skip': 'Just browse the site', 'g.close': 'Close', 'foot.privacy': 'Privacy policy',
     'hero.role': 'AI / LLM Engineer',
     'hero.name': 'Stepan Bedin',
     'hero.line': 'I build autonomous agents, RAG and MCP servers. Plus websites and bots, end-to-end.',
-    'hero.cta': 'View an evaluation example', 'hero.discuss': 'Discuss an evaluation', 'hero.max': 'Message in MAX', 'hero.work': 'See the work',
+    'hero.cta': 'View an evaluation example', 'hero.discuss': 'Discuss an evaluation', 'hero.max': 'Discuss the implementation', 'hero.services': 'See the 7 services', 'hero.work': 'See the work',
     'demo.aria': 'A customer orders a hoodie in the YFB Store shop inside Telegram', 'demo.bot': 'bot',
-    'work.title': 'Work', 'work.note': 'Bots, shops and websites: how I design products and take them to launch. These are not LLM evaluation cases.',
+    'work.title': 'Work', 'work.note': 'Bots, shops and websites: how I design products and take them to launch. These are not implementation-control cases.',
     'game.studio': 'Duallix studio’s own game',
     'game.line': 'Horror without monsters. It gets scary as the paranoia grows.',
     'game.hint': 'Use the flashlight: move your mouse',
@@ -48,11 +57,11 @@
     step1: 'Conversation', step1t: 'plan, deadline and price before we start',
     step2: 'Development', step2t: 'I show versions along the way',
     step3: 'Launch', step3t: 'plus 14 days of free support',
-    'contact.title': 'Contact', 'contact.lead': 'Tell me where the assistant works, what data it uses and what already concerns you. I reply within a day.', 'contact.channel': 'Personal channel',
+    'contact.title': 'Contact', 'contact.lead': 'Tell me what you are buying or already run: the task, the contractor, what worries you. I reply within a day.', 'contact.channel': 'Personal channel',
     foot: 'AI / LLM Engineer · co-founder of Duallix studio',
     'nav.impl': 'How I test', 'nav.calc': 'Loss calculator', 'nav.quick': 'What you get',
     'hero.call': 'Call', 'rb.n': '25+ reviews on Avito', 'rb.t': 'client profile and reviews on Avito', 'nav.rev': 'Reviews', 'eb.rev': 'Reviews', 'rev.title': 'Reviews on Avito',
-    'rev.note': 'These reviews are for other services, not LLM evaluations. The incorrect listing title is hidden because of an Avito bug.', 'rev.all': 'Profile and all reviews on Avito', 'mcta.write': 'Message', 'mcta.example': 'Example',
+    'rev.note': 'These reviews are for other services, not AI implementation control. The incorrect listing title is hidden because of an Avito bug.', 'rev.all': 'Profile and all reviews on Avito', 'mcta.write': 'Message', 'mcta.example': 'Example', 'mcta.services': 'Services',
     'chat.av': 'AI', 'chat.biz': 'Renovation company', 'chat.m1': 'Hi! How much is a 6 m² bathroom renovation?', 'chat.m2': 'Good evening! Turnkey or just tiling? Do you have a design, or do you need a measurement visit?',
     'chat.m3': 'Turnkey, need a measurement', 'chat.m4': 'I can book a surveyor for tomorrow: 10:00 or 15:00?', 'chat.crm': 'New request in the CRM',
     'chat.crmT': 'Turnkey bathroom renovation, 6 m², measurement tomorrow at 15:00', 'chat.crmS': 'the manager will see it in the morning',
@@ -81,13 +90,23 @@
     'del.1': 'Error map', 'del.1t': 'Incorrect facts, omissions, fabrications and irrelevant answers, grouped by cause.', 'del.2': 'Evidence', 'del.2t': 'Question, answer, retrieved sources and expected result. Every conclusion can be checked.', 'del.3': 'Configuration comparison', 'del.3t': 'Retrieval and answer quality by question type, showing where each configuration works better.', 'del.4': 'Speed and cost', 'del.4t': 'Latency, run failures and request cost, to the extent your system data allows.',
     'scope.label': 'Evaluation sprint', 'scope.text': '50% upfront. Includes preparing the test set, running the agreed configurations and reporting. Scope and timing are fixed before payment. Paid APIs and infrastructure are separate and only by agreement.', 'scope.cta': 'Discuss my system',
     'fit.title': 'When you need this', 'fit.1': 'The assistant is already live', 'fit.1t': 'A RAG system, chatbot or agent answers customers or staff, but its quality is judged by gut feel.', 'fit.2': 'You are preparing changes', 'fit.2t': 'You are changing the model, prompt or retrieval and want to compare versions on the same examples before release.', 'fit.3': 'Complaints without causes', 'fit.3t': 'You need to separate retrieval errors from generation errors and decide what to fix first.', 'fit.noTitle': 'Not a fit:', 'fit.no': 'if there is no system yet, no access to its answers, or you need a security audit or legal opinion. This is independent quality evaluation, not certification.',
-    'eb.faq': 'Questions & answers', 'faq.title': 'What to know before the evaluation', 'faq.lead': 'AI assistant evaluation compares system answers on the same real examples: what was expected, what was returned and which errors to fix first.',
-    'faq.1': 'When do I need it?', 'faq.1t': 'Before launch, model or prompt changes, knowledge-base updates, after user complaints or for independent vendor acceptance.',
-    'faq.2': 'How many examples?', 'faq.2t': 'The base scope is 100–200 real scenarios. We agree on the test set and expected-answer criteria before the runs.',
-    'faq.3': 'What do you need to start?', 'faq.3t': 'A system description, real requests, expected answers or a specialist for review, and your data-handling requirements.',
-    'faq.4': 'Can we avoid sharing data?', 'faq.4t': 'Yes, if local execution, your environment or a depersonalized set is possible. If there is no permitted method, I do not start.',
-    'faq.5': 'Price and deliverables?', 'faq.5t': '80,000 ₽, 50% upfront. Test set, version runs, error table, sources, latency, cost and fix priorities.',
-    'faq.6': 'Is there a free pilot?', 'faq.6t': 'No. You can review the public report and agree on the task, criteria and scope before payment. Client-data work starts by agreement.',
+    'eb.faq': 'Questions & answers', 'faq.title': 'What to know before we start', 'faq.lead': 'Independent control means working on the buyer’s side: I do not sell implementations and take no cut from contractors.',
+    'faq.1': 'Do you work with integrators?', 'faq.1t': 'No. I work only on the buyer’s side: I do not sell implementations and take no commission from contractors. My interest is your result.',
+    'faq.2': 'What does it cost?', 'faq.2t': 'It depends on the format: one-time acceptance, purchase support or full project supervision. Scope and price are fixed before we start, with no add-ons later.',
+    'faq.3': 'Is this a security audit?', 'faq.3t': 'No. This is control of the purchase, quality and running costs, not certification, a pentest or a legal opinion.',
+    'faq.4': 'What if the contractor objects?', 'faq.4t': 'That is exactly when to be careful. Acceptance criteria are agreed in advance, so verification becomes a normal stage of the work.',
+    'faq.5': 'Do you need data access?', 'faq.5t': 'Only as much as needed. Work inside your perimeter or on depersonalized examples is possible. If there is no permitted method, I do not start.',
+    'faq.6': 'Is there a free pilot?', 'faq.6t': 'No. Before paying, you can review the public report and we agree on the task, criteria and scope.',
+    'flag.title': 'Independent technical representative', 'flag.lead': 'While the integrator builds, I watch your side: from proposal review to final acceptance. You make the decisions; I give you verifiable facts for them.',
+    'flag.1': 'Review before signing', 'flag.1t': 'I read the proposal, estimate and spec like an engineer: what will actually be built, what will not, where the risks and overpayment are.',
+    'flag.2': 'Control during the build', 'flag.2t': 'Acceptance criteria are fixed in advance. Every stage is verified on facts, not on the contractor’s words.',
+    'flag.3': 'Final acceptance', 'flag.3t': 'I test the system on 100–200 real scenarios before the final payment. What does not work goes back for rework.',
+    'flag.label': 'First step', 'flag.price': 'task review', 'flag.text': 'A call or chat: we look at your task, proposal or live system and decide what kind of control you need. Scope and price are fixed before we start, with no add-ons later.', 'flag.cta': 'Discuss my task', 'flag.tg': 'Or message me on Telegram — @n0vacode',
+    'proc.title': 'Four steps from task to decision',
+    'proc.1': 'Review', 'proc.1p': 'first step', 'proc.1t': 'We look at the task, proposal, spec or live system. I tell you honestly whether independent control is needed at all.',
+    'proc.2': 'Criteria', 'proc.2p': 'before work starts', 'proc.2t': 'We fix what counts as an accepted result: scenarios, metrics, scope and price.',
+    'proc.3': 'Verification', 'proc.3p': 'on facts', 'proc.3t': 'I test the system on real scenarios or control the implementation stages.',
+    'proc.4': 'Decision', 'proc.4p': 'yours', 'proc.4t': 'You pay for a verified result, demand rework or stop the project.',
     'foot.ai': 'For employers'
   };
   const UI = {
@@ -250,15 +269,6 @@
   });
   mobileMq.addEventListener('change', () => { if (!mobileMq.matches) setMenu(false); work.place(); });
 
-  /* ---------------- pointer light ---------------- */
-  const glow = document.querySelector('.glow');
-  let glowRaf = 0, gx = 0, gy = 0;
-  window.addEventListener('pointermove', e => {
-    if (!finePointer.matches) return;
-    gx = e.clientX; gy = e.clientY;
-    if (!glowRaf) glowRaf = requestAnimationFrame(() => { glow.style.setProperty('--gx', gx + 'px'); glow.style.setProperty('--gy', gy + 'px'); glowRaf = 0; });
-  }, { passive: true });
-
   /* ---------------- name: letters react to the pointer ---------------- */
   const nameFx = (() => {
     const el = document.getElementById('name');
@@ -312,7 +322,7 @@
                   coverletter:'ai', jobhunter:'ai', yfb:'bots', barbot:'bots',
                   holo:'web', remont:'web', ai:'web', duallix:'web' };
     const ORDER = ['aiagent','mcprag','ragqdrant','observability','ragqa','coverletter','jobhunter',
-                   'yfb','barbot','holo','remont','ai','duallix'];
+                   'yfb','barbot','holo','remont','duallix'];   // ai-генератор карточек — в закрытых кейсах, с главной убран
     const TABS = [{ k:'ai', ru:'AI', en:'AI' }, { k:'bots', ru:'Боты', en:'Bots' },
                   { k:'web', ru:'Веб', en:'Web' }, { k:'all', ru:'Все', en:'All' }];
     const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
